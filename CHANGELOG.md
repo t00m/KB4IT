@@ -7,6 +7,17 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
+### Added
+
+- A list or a table may start right after a line of text, without a blank line between, as on GitHub; before, the whole block showed as one paragraph. A numbered list does so when it starts with 1. `1)` works as a list number, like `1.`.
+- Sample repositories of every theme turn on `pymdownx.superfences` (fenced code inside lists and notes) and `pymdownx.tilde` (`~~strikethrough~~`), besides `pymdownx.tasklist`. The help shows the block to add to an older repository.
+
+### Fixed
+
+- Text and code under a list item, indented to the item's text (such as three spaces under `1. `), stay in the item. They left it, and the numbering started again after them.
+- `kb4it verify` warns with `MD_FENCE_IN_BLOCK` about fences indented by one to three spaces too, when `pymdownx.superfences` is off.
+- Prices such as `$5/$10` are no longer drawn as a formula: a dollar sign before a digit does not close one.
+
 ---
 
 ## [0.12.0] - 2026-11-28

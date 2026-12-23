@@ -32,7 +32,12 @@
     "tagline": "A focused study companion for certification prep",
     "markdown": {
         "extensions": [
-            "pymdownx.tasklist"
-        ]
+            "pymdownx.superfences",
+            "pymdownx.tasklist",
+            "pymdownx.tilde"
+        ],
+        "extension_configs": {
+            "pymdownx.tilde": {"subscript": false}
+        }
     }
 }

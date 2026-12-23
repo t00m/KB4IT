@@ -151,12 +151,12 @@ Rename the file. `kb4it verify` lists every such name.
 
 ### Cause
 
-`$...$` is formula syntax. The text between two dollar signs is drawn as a formula, so a line such as "The plans cost \$5/\$10" shows a formula instead of text. A dollar sign counts as an opening one when a non-space character follows it, and as a closing one when a non-space character comes before it and no other `$` is in between. "costs \$5 and \$10" stays text because of the spaces; "\$5/\$10" does not.
+`$...$` is formula syntax. The text between two dollar signs is drawn as a formula, so a line such as "Set \$HOME/bin:\$PATH" shows a formula instead of text. A dollar sign counts as an opening one when a non-space character follows it, and as a closing one when a non-space character comes before it and no digit follows it, with no other `$` in between. So "costs $5 and $10" and "$5/$10" stay text; "\$HOME/bin:\$PATH" does not.
 
 ### Fix
 
-- Write `\$` for a literal dollar sign: `The plans cost \$5/\$10`.
-- Or put the text in inline code, where nothing changes: `` `$5/$10` ``.
+- Write `\$` for a literal dollar sign: `Set \$HOME/bin:\$PATH`.
+- Or put the text in inline code, where nothing changes: `` `$HOME/bin:$PATH` ``.
 
 See [formulas](reference-document-format.md#formulas) for the exact rules.
 

@@ -91,8 +91,9 @@ def test_prices_with_spaces_are_not_math():
     assert "kb4it-math" not in _html("costs $5 and $10")
 
 
-def test_dollar_pair_without_spaces_is_math():
-    assert '<span class="kb4it-math">5/</span>' in _html("Pay $5/$10 now.")
+def test_dollar_before_a_digit_is_a_price():
+    assert "kb4it-math" not in _html("Pay $5/$10 now.")
+    assert '<span class="kb4it-math">5/x</span>' in _html("Pay $5/x$ now.")
 
 
 def test_dollar_in_link_url_is_not_math():

@@ -15,7 +15,14 @@
     "git_branch": "main",
     "git_path": "help/source",
     "markdown": {
-        "extensions": ["pymdownx.tasklist"]
+        "extensions": [
+            "pymdownx.superfences",
+            "pymdownx.tasklist",
+            "pymdownx.tilde"
+        ],
+        "extension_configs": {
+            "pymdownx.tilde": {"subscript": false}
+        }
     },
     "apphelp": {
         "strict": true,

@@ -128,7 +128,7 @@ def first_heading(body: str) -> tuple[str | None, int | None]:
 
 
 def fences_in_blocks(body: str) -> list[int]:
-    """Line numbers (1-based) of code fences indented four spaces or a tab, outside top-level fences.
+    """Line numbers (1-based) of indented code fences, outside top-level fences.
 
     python-markdown's fenced_code only sees fences at the start of a line, so such a
     fence (inside an admonition or a list item) renders as inline code unless
@@ -143,9 +143,9 @@ def fences_in_blocks(body: str) -> list[int]:
                 fence = None
             continue
         match = _FENCE_RE.match(line)
-        if match:
+        if match and not line.startswith(" "):
             fence = match.group(1)
-        elif re.match(r"^(?: {4,}|\t)\s*(?:`{3,}|~{3,})", line):
+        elif re.match(r"^[ \t]+(?:`{3,}|~{3,})", line):
             found.append(number)
     return found
 

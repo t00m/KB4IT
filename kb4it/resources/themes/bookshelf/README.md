@@ -92,8 +92,8 @@ Adds python-markdown extensions to the built-in ones (`extra`, `admonition`, `to
 
 ```json
 "markdown": {
-    "extensions": ["pymdownx.tasklist"],
-    "extension_configs": {"pymdownx.tasklist": {"custom_checkbox": true}},
+    "extensions": ["pymdownx.superfences", "pymdownx.tasklist", "pymdownx.tilde"],
+    "extension_configs": {"pymdownx.tilde": {"subscript": false}},
     "highlight": "client"
 }
 ```

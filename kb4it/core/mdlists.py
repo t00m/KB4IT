@@ -1,11 +1,12 @@
 """Nested lists indented by two or three spaces, as most editors and GitHub write them.
 
 python-markdown nests a list item only when it is indented by four spaces; with two,
-the item silently joins its parent's list. `ListIndentExtension` rewrites, before the
-block parser runs, every list that nests an item by fewer than four spaces so that
-each level sits four spaces deeper than its parent, and moves the text, code and
-notes of each item with it. A list nested by four spaces is never touched, so a
-document written for python-markdown renders exactly as before.
+the item silently joins its parent's list, and text or code under an item leaves it.
+`ListIndentExtension` rewrites, before the block parser runs, every list that nests an
+item or its content by fewer than four spaces so that each level sits four spaces deeper
+than its parent, and moves the text, code and notes of each item with it. A list with
+everything on four spaces is never touched, so a document written for python-markdown
+renders exactly as before.
 """
 
 from __future__ import annotations
@@ -81,29 +82,36 @@ def _place(stack: list[int], indent: int) -> str:
     return 'child' if stack else 'root'
 
 
-def _nests_short(block: list[str]) -> bool:
-    """True when an item of the list is nested by fewer than four spaces."""
+def _nests_short(block: list[str]) -> tuple[bool, bool]:
+    """Whether the list nests an item, and text or code under an item, by fewer than four spaces."""
+    short_content = False
     parents: list[int] = []
+    contents: list[int] = []  # the content column of each parent
     fence = ''
+    after_blank = False
     for line in block:
+        blank, after_blank = after_blank, not line.strip()
         match = FENCE_RE.match(line)
         if fence:
             fence = '' if _closes(match, fence) else fence
             continue
-        if match:
-            fence = match.group(1)
-            continue
-        item = _item(line)
+        item = None if match else _item(line)
         if item is None:
+            owners = [src for src, content in zip(parents, contents) if content <= _indent(line)]
+            if (match or blank) and line.strip() and owners and _indent(line) - owners[-1] < TAB:
+                short_content = True
+            fence = match.group(1) if match else ''
             continue
         indent = item[0]
         place = _place(parents, indent)
         if place == 'child' and indent - parents[-1] < TAB:
-            return True
+            return True, short_content
         if place == 'sibling':
             parents.pop()
         parents.append(indent)
-    return False
+        del contents[len(parents) - 1:]
+        contents.append(item[1])
+    return False, short_content
 
 
 def _shift(line: str, delta: int) -> str:
@@ -111,8 +119,11 @@ def _shift(line: str, delta: int) -> str:
     return " " * max(0, indent + delta) + line[indent:]
 
 
-def _rewrite(block: list[str]) -> list[str]:
-    """Move every item of the list to python-markdown's four-space grid, with its content."""
+def _rewrite(block: list[str], content_only: bool) -> list[str]:
+    """Move every item of the list to python-markdown's four-space grid, with its content.
+
+    content_only: the items are on the grid already, so only the content short of it moves.
+    """
     out: list[str] = []
     stack: list[_Item] = []
     fence, fence_delta = '', 0
@@ -146,7 +157,7 @@ def _rewrite(block: list[str]) -> list[str]:
                 continue
             owner = owners[-1]
             del stack[stack.index(owner) + 1:]
-            delta = owner.dst + TAB - owner.content
+            delta = 0 if content_only and indent - owner.src >= TAB else owner.dst + TAB - owner.content
             out.append(_shift(line, delta))
             if match:
                 fence, fence_delta = match.group(1), delta
@@ -176,7 +187,8 @@ def normalize_lists(lines: list[str]) -> list[str]:
             continue
         end = _list_end(lines, index)
         block = lines[index:end]
-        out.extend(_rewrite(block) if _nests_short(block) else block)
+        short_items, short_content = _nests_short(block)
+        out.extend(_rewrite(block, not short_items) if short_items or short_content else block)
         index = end
     return out
 

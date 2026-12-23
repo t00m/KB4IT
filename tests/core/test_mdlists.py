@@ -92,8 +92,10 @@ def test_help_sources_are_left_alone():
 
 @pytest.mark.parametrize("config", sorted(THEMES.glob("*/apps/*/config/repo.json")),
                          ids=lambda p: f"{p.parents[3].name}-{p.parents[1].name}")
-def test_sample_apps_turn_on_task_lists(config):
-    assert "pymdownx.tasklist" in json.loads(config.read_text(encoding="utf-8"))["markdown"]["extensions"]
+def test_sample_apps_share_one_markdown(config):
+    block = json.loads(config.read_text(encoding="utf-8"))["markdown"]
+    assert block["extensions"] == ["pymdownx.superfences", "pymdownx.tasklist", "pymdownx.tilde"]
+    assert block["extension_configs"] == {"pymdownx.tilde": {"subscript": False}}
 
 
 @pytest.mark.parametrize("theme", ["techdoc", "blog", "bookshelf", "apphelp"])

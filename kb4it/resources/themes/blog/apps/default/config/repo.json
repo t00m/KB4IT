@@ -15,8 +15,13 @@
     "logo_alt": "",
     "markdown": {
         "extensions": [
-            "pymdownx.tasklist"
-        ]
+            "pymdownx.superfences",
+            "pymdownx.tasklist",
+            "pymdownx.tilde"
+        ],
+        "extension_configs": {
+            "pymdownx.tilde": {"subscript": false}
+        }
     },
     "menu": [
         "Author",

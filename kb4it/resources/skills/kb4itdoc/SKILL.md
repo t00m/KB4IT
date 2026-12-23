@@ -115,7 +115,7 @@ In a document, `Person` is an ordinary property, for example the people a change
 - Quote a value with double quotes when YAML needs it: when it contains `: `, or starts with
   `[`, `{`, `#`, `&`, `*`, `!`, `|`, `>`, `%` or `@`. Example: `Summary: "Backups: how they run"`.
 - No duplicate property keys in the same document (KB4IT keeps the last one and warns `duplicate_property`).
-- **Property ordering:** all properties must be listed in **strict alphabetical order** by property name.
+- **Property ordering:** all properties must be listed in **strict alphabetical order** by property name; capitals come first, so `SID` goes before `Scope`.
 - **`Version` is not used anymore.** Do not add it. Remove it from any document you convert or review.
 - **No cross-property value duplication (STRICT RULE):** a value must appear in **exactly one property**.
   This is non-negotiable. After drafting all properties, perform a mandatory cross-property scan
@@ -682,8 +682,9 @@ notes, warnings, tips, and other callouts. Do **not** use blockquotes (`>`) for 
 - `type` is a single lowercase word; it becomes the CSS class and the default title (auto-capitalised).
 - The title is optional. Omit it to use the default, or pass `""` to suppress it entirely.
 - Content must be indented with **4 spaces**.
-- Code inside an admonition or a list item: indent it by four more spaces instead of fencing it
-  (a fence there only works with `pymdownx.superfences`).
+- Code inside an admonition or a list item: fence it, indented like the text around it. In a
+  repository without `pymdownx.superfences` a fence there does not work; indent the code by four
+  more spaces instead.
 
 ### Recommended types
 
@@ -718,7 +719,8 @@ notes, warnings, tips, and other callouts. Do **not** use blockquotes (`>`) for 
 
 ### Other content blocks
 
-- Code: fenced blocks with a language (` ```bash `), at the start of a line.
+- Code: fenced blocks with a language (` ```bash `), at the start of a line or, in an admonition or a
+  list item, indented like its text.
 - Task lists: `- [ ]` and `- [x]` (used by Task and Meeting skeletons).
 - Diagrams: a ` ```mermaid ` fence at the start of a line.
 - Images: `![Descriptive alt text](resources/images/file.png)`. A descriptive alt text becomes the
