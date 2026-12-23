@@ -32,6 +32,8 @@ MARKDOWN = {
     "admonition": '!!! note "Backups"\n    Run the **backup** first.\n\nAfter.\n',
     "admonition after text": "Text.\n!!! tip\n    Do it.\n",
     "admonition in a list item": "- a\n\n    !!! warning \"Risk\"\n        Careful.\n\n- b\n",
+    "admonition after a nested list": "1. a\n   - b\n\n    !!! tip \"T\"\n        c\n\n2. d\n",
+    "admonition with a nested list": "!!! tip \"T\"\n    - a\n      - b\n",
     "admonition without a title": '!!! note ""\n    Text.\n',
     "code after text": "Run:\n```bash\nls\n```\n",
     "code in a step, three spaces": "1. Update:\n\n   ```bash\n   dnf update\n   ```\n\n2. Reboot.\n",

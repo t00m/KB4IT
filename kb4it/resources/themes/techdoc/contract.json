@@ -529,6 +529,48 @@
           "</ul>"
         ]
       },
+      "admonition after a nested list": {
+        "text": "1. a\n   - b\n\n    !!! tip \"T\"\n        c\n\n2. d\n",
+        "outline": [
+          "<ol>",
+          "<li>",
+          "a",
+          "<ul>",
+          "<li>",
+          "b",
+          "</li>",
+          "</ul>",
+          "<div>",
+          "T",
+          "c",
+          "</div>",
+          "</li>",
+          "<li>",
+          "d",
+          "</li>",
+          "</ol>"
+        ]
+      },
+      "admonition with a nested list": {
+        "text": "!!! tip \"T\"\n    - a\n      - b\n",
+        "outline": [
+          "<div>",
+          "<p>",
+          "T",
+          "</p>",
+          "<ul>",
+          "<li>",
+          "a",
+          "<ul>",
+          "<li>",
+          "b",
+          "</li>",
+          "</ul>",
+          "</li>",
+          "</ul>",
+          "</div>"
+        ]
+      },
       "admonition without a title": {
         "text": "!!! note \"\"\n    Text.\n",
         "outline": [

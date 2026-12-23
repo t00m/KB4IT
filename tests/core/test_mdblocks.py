@@ -63,5 +63,19 @@ def test_text_under_an_item_stays_in_it():
     assert _html("- a\n\n  more\n\n- b\n") == "<ul><li><p>a</p><p>more</p></li><li><p>b</p></li></ul>"
 
 
+@pytest.mark.parametrize("indent", [3, 4])
+def test_admonition_after_a_nested_list_stays_in_the_item(indent):
+    pad = " " * indent
+    text = f'1. a\n   - b\n\n{pad}!!! tip "T"\n{pad}    - c\n{pad}      - d\n\n{pad}    e\n\n2. f\n'
+    html = _html(text)
+    assert "!!!" not in html and html.count("<ol>") == 1 and html.count("<ul>") == 3
+    assert html.index("<p>e</p></div>") < html.index("<p>f</p>")
+
+
+def test_code_that_looks_like_an_admonition_is_untouched():
+    html = _html("- a\n  - b\n\n```\n!!! note\n    - x\n      - y\n```\n")
+    assert "!!! note    - x      - y" in html
+
+
 def test_prices_are_no_formula():
     assert _html("Costs $5/$10 and $x^2$.") == '<p>Costs $5/$10 and <span class="kb4it-math">x^2</span>.</p>'

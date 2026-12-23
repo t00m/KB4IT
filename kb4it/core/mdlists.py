@@ -23,6 +23,8 @@ ITEM_RE = re.compile(r"^( *)([*+-]|\d+[.)])( +|$)")
 # A thematic break ("- - -", "***") is not an item.
 HR_RE = re.compile(r"^ {0,3}([-*_])( *\1){2,} *$")
 FENCE_RE = re.compile(r"^ *(`{3,}|~{3,})")
+# The head of an admonition or of a pymdownx.details block.
+BOX_RE = re.compile(r"^ *(!!!|\?\?\?\+?) *\w")
 # python-markdown's indent: one nesting level, and the start of an indented code block.
 TAB = 4
 
@@ -119,6 +121,17 @@ def _shift(line: str, delta: int) -> str:
     return " " * max(0, indent + delta) + line[indent:]
 
 
+def _box(lines: list[str], start: int, column: int) -> tuple[list[str], int]:
+    """The box that starts at `start`, moved to `column` with the lists in its body normalized; and the index after it."""
+    body = _indent(lines[start]) + TAB
+    end = start + 1
+    while end < len(lines) and (not lines[end].strip() or _indent(lines[end]) >= body):
+        end += 1
+    inner = normalize_lists([line[body:] for line in lines[start + 1:end]])
+    pad = " " * (column + TAB)
+    return [" " * column + lines[start].lstrip(" "), *(pad + line if line.strip() else line for line in inner)], end
+
+
 def _rewrite(block: list[str], content_only: bool) -> list[str]:
     """Move every item of the list to python-markdown's four-space grid, with its content.
 
@@ -127,7 +140,10 @@ def _rewrite(block: list[str], content_only: bool) -> list[str]:
     out: list[str] = []
     stack: list[_Item] = []
     fence, fence_delta = '', 0
-    for line in block:
+    index = 0
+    while index < len(block):
+        line = block[index]
+        index += 1
         match = FENCE_RE.match(line)
         if fence:
             out.append(_shift(line, fence_delta) if line.strip() else line)
@@ -157,6 +173,10 @@ def _rewrite(block: list[str], content_only: bool) -> list[str]:
                 continue
             owner = owners[-1]
             del stack[stack.index(owner) + 1:]
+            if BOX_RE.match(line) and indent - owner.content < TAB:
+                box, index = _box(block, index - 1, owner.dst + TAB)
+                out.extend(box)
+                continue
             delta = 0 if content_only and indent - owner.src >= TAB else owner.dst + TAB - owner.content
             out.append(_shift(line, delta))
             if match:
@@ -179,6 +199,10 @@ def normalize_lists(lines: list[str]) -> list[str]:
         if fence or match:
             out.append(lines[index])
             index += 1
+            continue
+        if BOX_RE.match(lines[index]) and _indent(lines[index]) < TAB:
+            box, index = _box(lines, index, _indent(lines[index]))
+            out.extend(box)
             continue
         item = _item(lines[index])
         if item is None or item[0] >= TAB:

@@ -20,6 +20,7 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 ### Fixed
 
 - Text and code under a list item, indented to the item's text (such as three spaces under `1. `), stay in the item. They left it, and the numbering started again after them.
+- An admonition after a nested list, in the same list item, shows as a box; it showed as `!!!` text. A list nested by two or three spaces nests inside an admonition too.
 - `kb4it verify` warns with `MD_FENCE_IN_BLOCK` about fences indented by one to three spaces too, when `pymdownx.superfences` is off.
 - Prices such as `$5/$10` are no longer drawn as a formula: a dollar sign before a digit does not close one.
 
