@@ -5,6 +5,7 @@ Date: 2026-09-18 08:40
 DetectedDate: 2026-09-18 08:40
 DocType: Reference
 Priority: High
+Product: Linux
 ResolvedDate: 2026-09-18 10:20
 Scope: Infrastructure
 Status: Completed

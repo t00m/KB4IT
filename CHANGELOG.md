@@ -12,6 +12,10 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 - A list or a table may start right after a line of text, without a blank line between, as on GitHub; before, the whole block showed as one paragraph. A numbered list does so when it starts with 1. `1)` works as a list number, like `1.`.
 - Sample repositories of every theme turn on `pymdownx.superfences` (fenced code inside lists and notes) and `pymdownx.tilde` (`~~strikethrough~~`), besides `pymdownx.tasklist`. The help shows the block to add to an older repository.
 
+### Changed
+
+- techdoc: the sample documents of the default app have the mandatory `Product`.
+
 ### Fixed
 
 - Text and code under a list item, indented to the item's text (such as three spaces under `1. `), stay in the item. They left it, and the numbering started again after them.

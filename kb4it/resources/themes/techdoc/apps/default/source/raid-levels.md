@@ -3,6 +3,7 @@ Author: Your name
 Category: Note
 Date: 2026-09-05
 DocType: Explanation
+Product: Linux
 Scope: Infrastructure
 Status: Finished
 Summary: What RAID 1, 5, 6 and 10 protect against, and what they cost in disk space.

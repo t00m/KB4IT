@@ -3,6 +3,7 @@ Author: Your name
 Category: Report
 Date: 2026-10-01
 DocType: Reference
+Product: Linux
 Scope: Infrastructure
 Status: Draft
 Summary: Disk usage of the file servers in the third quarter, and what to buy next.

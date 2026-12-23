@@ -5,6 +5,7 @@ Date: 2026-10-10
 DocType: Reference
 DueDate: 2026-10-31
 Priority: High
+Product: Linux
 Scope: Security
 Status: Open
 Summary: Renew the TLS certificates of the intranet web servers before they expire.

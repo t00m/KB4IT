@@ -5,6 +5,7 @@ Date: 2026-09-20 14:00
 DocType: Reference
 Downtime: No
 Priority: Normal
+Product: Linux
 ScheduledEnd: 2026-09-20 15:00
 ScheduledStart: 2026-09-20 14:00
 Scope: Infrastructure

@@ -4,6 +4,7 @@ Category: Procedure
 Date: 2026-10-03
 DocType: How-to guide
 Periodicity: Daily
+Product: Linux
 Scope: Infrastructure
 Status: Finished
 Summary: Daily check that every backup job of last night ended well.
