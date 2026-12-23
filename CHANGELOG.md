@@ -10,6 +10,7 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 ### Added
 
 - A list or a table may start right after a line of text, without a blank line between, as on GitHub; before, the whole block showed as one paragraph. A numbered list does so when it starts with 1. `1)` works as a list number, like `1.`.
+- techdoc: `contract.json` in the theme folder lists what an editor of techdoc documents must agree on with KB4IT: properties, values, date keys, skeletons, and Markdown and frontmatter examples with the result KB4IT gives. Editors such as syspad test against a copy.
 - Sample repositories of every theme turn on `pymdownx.superfences` (fenced code inside lists and notes) and `pymdownx.tilde` (`~~strikethrough~~`), besides `pymdownx.tasklist`. The help shows the block to add to an older repository.
 
 ### Changed
