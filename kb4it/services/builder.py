@@ -15,7 +15,6 @@ from datetime import datetime
 from mako.template import Template
 
 from kb4it.core.checks import check_anchors, html_pages
-from kb4it.core.documents import joined_value
 from kb4it.core.env import ENV
 from kb4it.core.exceptions import ThemeError
 from kb4it.core.notice import HELP_ONLINE_URL
@@ -344,9 +343,8 @@ class Builder(AddPageMixin, HeadMetaMixin, IndexingMixin, PagePipelineMixin, Pro
         """Index record of one document; themes may override to add facets or a summary."""
         values = lambda key: [v for v in (self.srvdtb.get_values(doc_id, key) or []) if v]
         title = (values("Title") or [doc_id])[0]
-        summary = joined_value(values("Summary"))
         facets = {key: values(key) for key in ("Category", "WorkType", "Tag") if values(key)}
-        return {"u": html_id_for(doc_id), "t": title, "s": summary, "k": "", "c": "", "f": facets,
+        return {"u": html_id_for(doc_id), "t": title, "s": self.describe(doc_id), "k": "", "c": "", "f": facets,
                 "w": [], "g": [], "x": []}
 
     def search_documents(self) -> list:
@@ -456,9 +454,7 @@ class Builder(AddPageMixin, HeadMetaMixin, IndexingMixin, PagePipelineMixin, Pro
             if settings["full_content"]:
                 content = load_doc_html(root, doc_id)
             else:
-                sections = load_doc_sections(root, doc_id)
-                summary = joined_value(self.srvdtb.get_values(doc_id, "Summary"))
-                content = summary or (sections[0]["text"][:300] if sections else "")
+                content = self.describe(doc_id)
             entries.append({"title": (self.srvdtb.get_values(doc_id, "Title") or [doc_id])[0],
                             "url": absolute(base, html_id_for(doc_id)), "updated": atom_date(date),
                             "author": ", ".join(self.srvdtb.get_values(doc_id, "Author") or []),

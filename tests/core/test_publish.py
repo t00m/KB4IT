@@ -199,3 +199,18 @@ def test_summary_with_commas_is_whole_in_description_and_feed(tmp_path, home):
     html = (tmp_path / "td" / "target" / "a.html").read_text(encoding="utf-8")
     assert '<meta name="description" content="Request it, then register it.">' in _head(html)
     assert _feed(tmp_path / "td" / "target" / "feed.xml")[0][3] == "Request it, then register it."
+
+
+def test_a_document_without_a_summary_is_described_by_its_first_paragraph(tmp_path, home):
+    body = '!!! note "Sample"\n    Not this.\n\n## Overview\n\n- nor this\n\nRenew the *certificate*.\n\nMore.'
+    feed = {"enabled": True, "limit": 5, "full_content": False}
+    cfg = write_repo(tmp_path / "td", "techdoc", {"a.md": page("Alpha", body, Date="2026-01-02", Category="Note"),
+                                                  "b.md": page("Beta", "## Items\n\n- one\n- two", Date="2026-01-01")},
+                     site_url="https://x.org/", feed=feed)
+    assert run_kb4it("build", cfg, cwd=tmp_path, home=home).returncode == 0
+    target = tmp_path / "td" / "target"
+    html = (target / "a.html").read_text(encoding="utf-8")
+    assert '<meta name="description" content="Renew the certificate.">' in _head(html) and "kb-summary" not in html
+    assert '<meta name="description" content="one two">' in _head((target / "b.html").read_text(encoding="utf-8"))
+    assert _feed(target / "feed.xml")[0][3] == "Renew the certificate."
+    assert '"s":"Renew the certificate."' in (target / "search-index.js").read_text(encoding="utf-8")

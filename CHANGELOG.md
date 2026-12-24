@@ -15,6 +15,7 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ### Changed
 
+- A document without a `Summary` is described by its first paragraph, in page descriptions, link previews, the feed (`"full_content": false`) and now also the search index. Paragraphs in notes, lists, quotes and tables do not count. Before, it was the whole first section, lists and tables included.
 - `Summary` gets no property pages any more, in any theme: it is a sentence, not a value to group documents by. `Summary.html` and the `Summary_...` pages go away on the next build.
 - techdoc: the sample documents of the default app have the mandatory `Product`.
 

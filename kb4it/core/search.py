@@ -26,6 +26,20 @@ SECTION_TEXT_MAX = 5000
 INDEX_WARN_BYTES = 5 * 1024 * 1024
 
 
+@lxml_serialized
+def extract_lead(page_html: str, container_id: str) -> str:
+    """The first paragraph with text directly inside the element with id container_id; '' when there is none.
+
+    Paragraphs in notes, lists, quotes and tables are not the opening of a document.
+    """
+    root = lxml.html.fromstring(page_html)
+    for paragraph in root.xpath(f'//*[@id="{container_id}"]/p'):
+        text = " ".join(paragraph.text_content().split())
+        if text:
+            return text
+    return ""
+
+
 def _add(section, text):
     if text:
         section["text"].append(text)
@@ -106,22 +120,33 @@ def load_doc_html(root, doc_id) -> str:
 
 def load_doc_sections(root, doc_id) -> list:
     """Sections of one document, parsed from its stored HTML and cached by the hash of that HTML."""
+    return _load_doc(root, doc_id)["sections"]
+
+
+def load_doc_lead(root, doc_id) -> str:
+    """The first paragraph of one document, or the text of its first section when it has no paragraph."""
+    found = _load_doc(root, doc_id)
+    return found["lead"] or next((s["text"] for s in found["sections"] if s["text"]), "")
+
+
+def _load_doc(root, doc_id) -> dict:
     html = load_doc_html(root, doc_id)
     if not html.strip():
-        return []
+        return {"lead": "", "sections": []}
     digest = hashlib.blake2b(html.encode("utf-8"), digest_size=16).hexdigest()
     json_path = os.path.join(sections_dir(root), _cache_name(doc_id))
     try:
         with open(json_path, encoding="utf-8") as fh:
             cached = json.load(fh)
         if isinstance(cached, dict) and cached.get("hash") == digest:
-            return cached["sections"]
+            return {"lead": cached["lead"], "sections": cached["sections"]}
     except (OSError, ValueError, KeyError):
         pass
-    sections = extract_sections(f'<div id="{DOC_CONTAINER}">{html}</div>', DOC_CONTAINER)
+    page = f'<div id="{DOC_CONTAINER}">{html}</div>'
+    found = {"lead": extract_lead(page, DOC_CONTAINER), "sections": extract_sections(page, DOC_CONTAINER)}
     with open(json_path, "w", encoding="utf-8") as fh:
-        json.dump({"hash": digest, "sections": sections}, fh, ensure_ascii=False)
-    return sections
+        json.dump({"hash": digest, **found}, fh, ensure_ascii=False)
+    return found
 
 
 def prune_sections(root, keep):
