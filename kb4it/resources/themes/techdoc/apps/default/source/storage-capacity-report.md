@@ -3,9 +3,9 @@ Author: Your name
 Category: Report
 Date: 2026-10-01
 DocType: Reference
+Product: Linux
 Scope: Infrastructure
 Status: Draft
-Summary: Disk usage of the file servers in the third quarter, and what to buy next.
 Tag: capacity, disk
 Topic: Storage
 WorkType: Knowledge
@@ -13,7 +13,8 @@ WorkType: Knowledge
 
 # Storage capacity report, third quarter
 
-This is a sample report. `Status: Draft` shows a draft banner on the page until you change it. Copy it as a starting point, or delete it.
+!!! note "Sample document"
+    This is a sample report. `Status: Draft` shows a draft banner on the page until you change it. Copy it as a starting point, or delete it.
 
 ## Executive Summary
 

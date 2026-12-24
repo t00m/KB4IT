@@ -9,6 +9,31 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ---
 
+## [0.13.0] - 2026-12-24
+
+### Added
+
+- A list or a table may start right after a line of text, without a blank line between, as on GitHub; before, the whole block showed as one paragraph. A numbered list does so when it starts with 1. `1)` works as a list number, like `1.`.
+- techdoc: `contract.json` in the theme folder lists what an editor of techdoc documents must agree on with KB4IT: properties, values, date keys, skeletons, and Markdown and frontmatter examples with the result KB4IT gives. Editors such as syspad test against a copy.
+- Sample repositories of every theme turn on `pymdownx.superfences` (fenced code inside lists and notes) and `pymdownx.tilde` (`~~strikethrough~~`), besides `pymdownx.tasklist`. The help shows the block to add to an older repository.
+
+### Changed
+
+- techdoc no longer uses the `Summary` property: the first paragraph of a document says what it is for. The skeletons, the samples, `contract.json` and the kb4itdoc skill leave it out. The quality check "Summary key" is now "Opens with a paragraph", for the same 3 points, and the Quality page lists the documents without an opening paragraph. The info card starts closed when a document opens with a paragraph. Older documents keep their `Summary` under the title; move its text to the first paragraph, if it adds something, and remove the key. apphelp still needs `Summary`.
+- A document without a `Summary` is described by its first paragraph, in page descriptions, link previews, the feed (`"full_content": false`) and now also the search index. Paragraphs in notes, lists, quotes and tables do not count. Before, it was the whole first section, lists and tables included.
+- `Summary` gets no property pages any more, in any theme: it is a sentence, not a value to group documents by. `Summary.html` and the `Summary_...` pages go away on the next build.
+- techdoc: the sample documents of the default app have the mandatory `Product`.
+
+### Fixed
+
+- A `Summary` is read whole, commas included: `8080,8443` was shown as `8080, 8443`. A long `Summary` no longer stops the build with `File name too long`.
+- Text and code under a list item, indented to the item's text (such as three spaces under `1. `), stay in the item. They left it, and the numbering started again after them.
+- An admonition after a nested list, in the same list item, shows as a box; it showed as `!!!` text. A list nested by two or three spaces nests inside an admonition too.
+- `kb4it verify` warns with `MD_FENCE_IN_BLOCK` about fences indented by one to three spaces too, when `pymdownx.superfences` is off.
+- Prices such as `$5/$10` are no longer drawn as a formula: a dollar sign before a digit does not close one.
+
+---
+
 ## [0.12.0] - 2026-11-28
 
 ### Added

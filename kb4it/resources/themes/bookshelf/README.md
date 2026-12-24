@@ -92,8 +92,8 @@ Adds python-markdown extensions to the built-in ones (`extra`, `admonition`, `to
 
 ```json
 "markdown": {
-    "extensions": ["pymdownx.tasklist"],
-    "extension_configs": {"pymdownx.tasklist": {"custom_checkbox": true}},
+    "extensions": ["pymdownx.superfences", "pymdownx.tasklist", "pymdownx.tilde"],
+    "extension_configs": {"pymdownx.tilde": {"subscript": false}},
     "highlight": "client"
 }
 ```
@@ -136,7 +136,7 @@ Atom feed `feed.xml` with the newest dated documents. Needs `site_url`. Document
 | `enabled` | `true`, `false` | `false` | Write the feed |
 | `limit` | Integer | `20` | Number of entries, newest first |
 | `categories` | List of `Category` or `WorkType` values | all | Only documents with one of these values |
-| `full_content` | `true`, `false` | `true` | The whole document in each entry; `false` uses `Summary` or the first lines |
+| `full_content` | `true`, `false` | `true` | The whole document in each entry; `false` uses `Summary` or the first paragraph |
 
 #### `profiles` block
 

@@ -6,6 +6,7 @@ import os
 from typing import TYPE_CHECKING, Any
 
 from kb4it.core.dateclass import display_date
+from kb4it.core.documents import TEXT_KEYS
 from kb4it.core.log import q
 from kb4it.core.util import valid_filename
 from kb4it.theme.feature import Feature
@@ -38,10 +39,11 @@ class Metadata(Feature):
         return label_links
 
     def values_of(self, doc_id: str, key: str) -> list[tuple[str, str]]:
-        """(page, value) pairs of a property of a document; a date key has no page."""
+        """(page, value) pairs of a property of a document; a date key and Summary have none."""
         db = self.engine.srvdtb
         if key in db.get_blocked_keys():
-            return [("", display_date(value)) for value in db.get_values(doc_id, key)]
+            show = str if key in TEXT_KEYS else display_date
+            return [("", show(value)) for value in db.get_values(doc_id, key)]
         return [(f"{key}_{value}.html", value) for value in db.get_values(doc_id, key)]
 
     def section_html(self, doc_id: str) -> str:

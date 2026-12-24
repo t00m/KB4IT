@@ -35,9 +35,8 @@ Techdoc uses these properties from each document:
 | `Date` | Dates the document; it appears in the calendar when its `WorkType` (or, without one, its `Category`) is listed in `events` |
 | `DocType` | `Tutorial`, `How-to guide`, `Reference` or `Explanation`; fills the dashboard cards and the quality score |
 | `Status` | `Draft` shows a draft banner; `Obsolete`, `Deprecated`, `Withdrawn` and `Rejected` mark the document as retired |
-| `Summary` | One line shown under the title |
 
-`WorkType: Knowledge` goes with `Category: Procedure`, `Note`, `Post`, `Report` or `Template`; a change, incident or task record has `Category: Record`; meeting notes have `Category: Minutes`. The quality score checks the pair (`work_categories` in the `quality` block of `theme.json`). Every other property is optional. Add `Tag`, `Topic`, `Scope`, `Priority` and the rest when you need them.
+`WorkType: Knowledge` goes with `Category: Procedure`, `Note`, `Post`, `Report` or `Template`; a change, incident or task record has `Category: Record`; meeting notes have `Category: Minutes`. The quality score checks the pair (`work_categories` in the `quality` block of `theme.json`). Every other property is optional. `Summary` is no longer used: the first paragraph describes the document. An older document that has one still shows it under the title. Add `Tag`, `Topic`, `Scope`, `Priority` and the rest when you need them.
 
 ## Configuration file
 
@@ -92,8 +91,8 @@ Adds python-markdown extensions to the built-in ones (`extra`, `admonition`, `to
 
 ```json
 "markdown": {
-    "extensions": ["pymdownx.tasklist"],
-    "extension_configs": {"pymdownx.tasklist": {"custom_checkbox": true}},
+    "extensions": ["pymdownx.superfences", "pymdownx.tasklist", "pymdownx.tilde"],
+    "extension_configs": {"pymdownx.tilde": {"subscript": false}},
     "highlight": "client"
 }
 ```
@@ -136,7 +135,7 @@ Atom feed `feed.xml` with the newest dated documents. Needs `site_url`. Document
 | `enabled` | `true`, `false` | `true` | Write the feed |
 | `limit` | Integer | `20` | Number of entries, newest first |
 | `categories` | List of `Category` or `WorkType` values | all | Only documents with one of these values |
-| `full_content` | `true`, `false` | `true` | The whole document in each entry; `false` uses `Summary` or the first lines |
+| `full_content` | `true`, `false` | `true` | The whole document in each entry; `false` uses `Summary` or the first paragraph |
 
 #### `profiles` block
 

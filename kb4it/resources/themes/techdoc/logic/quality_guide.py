@@ -6,7 +6,7 @@ Markdown "example".
 """
 
 DIMS = {
-    'findable': ('Findable', 'Can a reader find the document and know what it is? Points for the frontmatter keys, known values and a Summary.'),
+    'findable': ('Findable', 'Can a reader find the document and know what it is? Points for the frontmatter keys, known values and an opening paragraph.'),
     'structured': ('Structured', 'Is it organised like its kind? Points for sections, a first section that gives context, the shape of its type and the sections of its skeleton.'),
     'complete': ('Complete', 'Is there enough of it? Points for words, up to the target of its type.'),
     'connected': ('Connected', 'Is it part of the knowledge base? Points for links to and from other documents, sources, references and images.'),
@@ -44,12 +44,13 @@ CHECKS = {
                '`quality` block of `theme.json`.',
         'example': 'Category: Record\nWorkType: Incident',
     },
-    'check-summary': {
-        'title': 'Summary',
+    'check-opening': {
+        'title': 'Opens with a paragraph',
         'dim': 'findable',
-        'what': 'A one-sentence Summary says what the document is for. It shows under the title, in search results and in link previews.',
-        'how': 'Add a `Summary` key with one sentence. Put it in double quotes when it contains a colon.',
-        'example': 'Summary: "Renew the Adobe ReaderRights credential before it expires and register it in ADS."',
+        'what': 'The document starts with a paragraph that says what it is for. Link previews, the feed and the search use it.',
+        'how': 'Write it before or right after the first `##` heading, ahead of any second section. Say what the document is for in '
+               'the first sentence: descriptions keep about 160 characters. Lists, tables, notes, quotes, code and skeleton text do not count.',
+        'example': '## Introduction\n\nRenew the Adobe ReaderRights credential before it expires and register it in ADS.',
     },
     'check-sections': {
         'title': 'Two or more sections',

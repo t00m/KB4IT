@@ -13,6 +13,7 @@ if TYPE_CHECKING:
     from kb4it.core.types import DBRecord
 
 from kb4it.core.dateclass import date_key_names
+from kb4it.core.documents import TEXT_KEYS
 from kb4it.core.exceptions import ConfigError
 from kb4it.core.people import People
 from kb4it.core.service import Service
@@ -49,7 +50,7 @@ class Database(Service):
         self.db: dict[str, DBRecord] = {}
         self.keys = {
             "all": [],
-            "blocked": ["Title", "SystemPage", *sorted(date_key_names(repo))],
+            "blocked": ["Title", "SystemPage", *TEXT_KEYS, *sorted(date_key_names(repo))],
             "custom": [],
             "theme": [],
             "ignored": repo.get("ignored_keys") or [],

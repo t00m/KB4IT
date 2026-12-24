@@ -103,7 +103,16 @@ With `pymdownx.superfences` (or `pymdownx.highlight`), code blocks follow `highl
 
 Changing the block rebuilds every page. An extension that is not installed stops the build with `MD_EXTENSION_MISSING name=... hint=pip install ...`; `kb4it verify` reports it too.
 
-The [PyMdown Extensions](https://facelessuser.github.io/pymdown-extensions/) (task lists, tabs, details, keys and more) install with KB4IT. The sample repositories of every theme turn on `pymdownx.tasklist`, so `kb4it create` makes a repository with task lists. The extras, `uv tool install "KB4IT[extras]"` or `pipx install "KB4IT[extras]"`, bring [nh3](https://nh3.readthedocs.io/), which `sanitize` needs.
+The [PyMdown Extensions](https://facelessuser.github.io/pymdown-extensions/) (task lists, tabs, details, keys and more) install with KB4IT. The sample repositories of every theme, and so every repository `kb4it create` makes, turn on three of them: `pymdownx.superfences` (fenced code inside lists and notes), `pymdownx.tasklist` (task lists) and `pymdownx.tilde` (`~~strikethrough~~`). To write the same Markdown in an older repository, use this block:
+
+```json
+"markdown": {
+    "extensions": ["pymdownx.superfences", "pymdownx.tasklist", "pymdownx.tilde"],
+    "extension_configs": {"pymdownx.tilde": {"subscript": false}}
+}
+```
+
+ The extras, `uv tool install "KB4IT[extras]"` or `pipx install "KB4IT[extras]"`, bring [nh3](https://nh3.readthedocs.io/), which `sanitize` needs.
 
 ## Search {#search}
 
@@ -205,13 +214,13 @@ No date problem stops the build or fails `kb4it verify`: a value KB4IT cannot re
 
 ## Page metadata {#metadata}
 
-Every page gets a short description and [Open Graph](https://ogp.me/) tags, so links shared in chats and social networks show a title and a summary. The description is the document's `Summary` property, or its first lines cut to 160 characters; pages that are not documents use `tagline`. With `site_url` set, each page also gets a canonical link and its full address, and `og_image` adds a preview image.
+Every page gets a short description and [Open Graph](https://ogp.me/) tags, so links shared in chats and social networks show a title and a summary. The description is the document's `Summary` property, or its first paragraph, cut to 160 characters (a paragraph in a note, a list, a quote or a table does not count); pages that are not documents use `tagline`. With `site_url` set, each page also gets a canonical link and its full address, and `og_image` adds a preview image.
 
 The tags come from the template `HTML_HEAD_META.tpl`, which a theme can replace.
 
 ## Language and structured data {#seo}
 
-Every page also carries structured data: a [schema.org](https://schema.org/) description in JSON-LD that search engines, enterprise search tools and link previews read. A document becomes an article whose type follows its `DocType` (`How-to guide` is a how-to, `Reference` a technical article, `Explanation` an article), with its title, `Summary`, `Date`, author and the properties listed below. The home page describes the website and, when the site has a search page, how to search it. Absolute addresses need `site_url`; without it the data is still written, without them.
+Every page also carries structured data: a [schema.org](https://schema.org/) description in JSON-LD that search engines, enterprise search tools and link previews read. A document becomes an article whose type follows its `DocType` (`How-to guide` is a how-to, `Reference` a technical article, `Explanation` an article), with its title, description, `Date`, author and the properties listed below. The home page describes the website and, when the site has a search page, how to search it. Absolute addresses need `site_url`; without it the data is still written, without them.
 
 ```json
 "seo": {
@@ -291,7 +300,7 @@ With `site_url` set, the blog and techdoc themes write an Atom feed, `feed.xml`,
 | `enabled` | `true`, `false` | blog and techdoc `true`, others `false` | Write the feed |
 | `limit` | Integer | `20` | Number of entries, newest first |
 | `categories` | List of `Category` or `WorkType` values | all | Only documents with one of these `Category` or `WorkType` values |
-| `full_content` | `true`, `false` | `true` | The whole document in each entry; `false` uses `Summary` or the first lines |
+| `full_content` | `true`, `false` | `true` | The whole document in each entry; `false` uses `Summary` or the first paragraph |
 
 Documents without a `Date` are not in the feed.
 

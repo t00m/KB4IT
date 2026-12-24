@@ -87,6 +87,7 @@ What `Builder` offers every theme: pages it can write, templates and shared data
 | `create_page_add() -> None` | Build add.html when the editor is on, otherwise remove the page an earlier build left. | `kb4it.services.addpage.AddPageMixin` |
 | `create_page_help()` | Help page,  generated only when the user repo has no help.md. | `kb4it.services.builder.Builder` |
 | `create_page_search()` | Search page (search.html), built only when search is on. | `kb4it.services.builder.Builder` |
+| `describe(doc_id) -> str` | What a document is about, in one text: its Summary when it has one, else its first paragraph. | `kb4it.services.headmeta.HeadMetaMixin` |
 | `distribute_html(mdId, htmlId)` | Add compiled page to the target list. | `kb4it.services.builder.Builder` |
 | `distribute_md(name, content, as_html=True, listing=False)` | Distribute a theme-rendered system page to the temporary directory. | `kb4it.services.builder.Builder` |
 | `editor_enabled() -> bool` | True when the theme class supports the Add page and the editor setting is on. | `kb4it.services.addpage.AddPageMixin` |

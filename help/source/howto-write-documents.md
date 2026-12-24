@@ -32,7 +32,7 @@ Tag: backup, postgresql
 - `Date` is optional. Write it as `2026-10-03` or `2026-10-03 14:30`.
 
 !!! warning "Quote values that contain a colon followed by a space"
-    `Summary: Backups: how they run` breaks the document. Write `Summary: "Backups: how they run"`.
+    `Project: Phase 2: rollout` breaks the document. Write `Project: "Phase 2: rollout"`.
 
 Which properties to use depends on what you write and on the theme. The [techdoc theme](reference-theme-techdoc.md), for example, reacts to `Category`, `Priority` and `Status`.
 

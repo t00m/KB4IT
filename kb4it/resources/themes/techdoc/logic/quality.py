@@ -96,6 +96,9 @@ EMPTY_SECTION = re.compile(r'^#{2,4} .+\n\s*(?=^#{1,4} |\Z)', re.MULTILINE)
 LIST_MARK = re.compile(r'^\s*([-*+]|\d+[.)])\s+')
 TITLE_LINE = re.compile(r'^# .*$', re.MULTILINE)
 WORD = re.compile(r'\w+')
+# First characters of a block that is not a paragraph: list, table, quote, note, HTML, image alone, indented text.
+NOT_PARAGRAPH = re.compile(r'\s|[-*+]\s|\d+[.)]\s|[|>]|!!!|<[!/a-zA-Z]|!\[[^\]]*\]\([^)]*\)\s*\Z')
+HEADING_LINE = re.compile(r'^#{1,6} .*$', re.MULTILINE)
 LINK = re.compile(r'(?<!!)\[[^\]]*\]\(([^)\s]+)')
 IMAGE = re.compile(r'!\[[^\]]*\]\(([^)\s]+)')
 EXTERNAL = re.compile(r'\]\(https?://|<https?://')
@@ -200,6 +203,20 @@ def body_of(doc):
     return FRONTMATTER.sub('', doc.text.replace('\r\n', '\n'), count=1)
 
 
+def opening_of(body, placeholders=()):
+    """The first paragraph of a body, before its second ## section; '' when it has none or it is skeleton text."""
+    text = FENCED.sub('\n\n', body)
+    second = [m.start() for m in H2.finditer(text)][1:2]
+    text = HEADING_LINE.sub('\n', text[:second[0]] if second else text)
+    for block in re.split(r'\n[ \t]*\n', text):
+        block = block.strip('\n')
+        if not block.strip() or NOT_PARAGRAPH.match(block):
+            continue
+        if any(line.strip() not in placeholders for line in block.splitlines()):
+            return ' '.join(block.split())
+    return ''
+
+
 def headings_of(body):
     return [h.strip() for h in H2.findall(body)]
 
@@ -210,8 +227,8 @@ def skeleton_for(doc, skeletons):
     return skeletons.get(name.upper()) if name else None
 
 
-def findable(doc, prof):
-    """Core keys (1 each), known values (2) and a Summary (3); a Category that does not go with the WorkType costs 3."""
+def findable(doc, prof, skeletons=None):
+    """Core keys (1 each), known values (2) and an opening paragraph (3); a Category that does not go with the WorkType costs 3."""
     checks = [Check('findable', f'{key} key', f'Add the {key} key', 1 if values(doc, key) else 0, 1, 'check-core-keys',
                     CORE_TIPS.get(key, f'Add "{key}: ..." to the frontmatter, between the --- lines.')) for key in CORE_KEYS]
     known = prof['known_values']
@@ -224,8 +241,10 @@ def findable(doc, prof):
     checks.append(Check('findable', 'Known values for Status, Priority, DocType, Category and WorkType',
                         'Use known values for Status, Priority, DocType, Category and WorkType', 2 if ok else 0, 2,
                         'check-known-values', tip))
-    checks.append(Check('findable', 'Summary key', 'Add a Summary key', 3 if values(doc, 'Summary') else 0, 3,
-                        'check-summary', 'Add "Summary: one sentence on what the document is for" to the frontmatter.'))
+    skeleton = skeleton_for(doc, skeletons or {})
+    opening = opening_of(body_of(doc), skeleton.placeholders if skeleton else ())
+    checks.append(Check('findable', 'Opens with a paragraph', 'Open with a paragraph', 3 if opening else 0, 3,
+                        'check-opening', 'Start the first section with a short paragraph that says what the document is for.'))
     work = first(doc, 'WorkType')
     allowed = prof['work_categories'].get(work)
     wrong = [v for v in values(doc, 'Category') if allowed is not None and v not in allowed]
@@ -426,7 +445,7 @@ def peer_of(doc):
 
 def assess(doc, prof, skeletons, today):
     """Score one document: every check, the five dimensions (0 to their maximum), the total and the tier."""
-    checks = findable(doc, prof) + structured(doc, prof, skeletons) + complete(doc, prof) + connected(doc, prof) \
+    checks = findable(doc, prof, skeletons) + structured(doc, prof, skeletons) + complete(doc, prof) + connected(doc, prof) \
         + current(doc, prof, today)
     dims = {d: max(0, min(MAXIMA[d], sum(c.points for c in checks if c.dim == d))) for d in DIMENSIONS}
     score = round(sum(dims.values()))
@@ -471,7 +490,7 @@ def checklist(assessment):
     Every item has the guide id it links to and a tooltip: what the check measures for a done
     item, what to do for a next step.
     """
-    keys = [c for c in assessment.checks if c.dim == 'findable' and c.name.endswith(' key') and c.name != 'Summary key']
+    keys = [c for c in assessment.checks if c.dim == 'findable' and c.name.endswith(' key')]
     all_keys = bool(keys) and all(c.passed for c in keys)
     done, todo = [], []
     if all_keys:

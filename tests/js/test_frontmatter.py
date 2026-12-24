@@ -559,3 +559,8 @@ def test_with_title():
 def test_hash_params():
     assert call("hashParams", "#new=person&Person=Jane%20Doe") == {"new": "person", "Person": "Jane Doe"}
     assert call("hashParams", "#new=person&Bad=%E0%A4%A") == {"new": "person"}
+
+
+@pytest.mark.parametrize("line", ["Summary: One, two", "Summary: [One, two]", 'Summary: "One, two"'])
+def test_a_summary_is_one_value(line):
+    assert props(doc(line))["Summary"]["values"] == ["One, two"]

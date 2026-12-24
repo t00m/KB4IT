@@ -11,6 +11,7 @@ MD01 = "!!! note\n    ```python\n    y = 2\n    ```\n"
 def test_fences_in_blocks():
     assert fences_in_blocks(MD01) == [2, 4]
     assert fences_in_blocks("\t~~~\n\tx\n\t~~~\n") == [1, 3]
+    assert fences_in_blocks("1. Run:\n\n   ```bash\n   ls\n   ```\n") == [3, 5]
     assert fences_in_blocks("```\n    ```\n```\n") == []  # inside a top-level fence it is code
     assert fences_in_blocks("    code\n\n```bash\nls\n```\n") == []
 

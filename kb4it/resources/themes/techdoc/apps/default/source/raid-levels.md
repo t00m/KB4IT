@@ -3,9 +3,9 @@ Author: Your name
 Category: Note
 Date: 2026-09-05
 DocType: Explanation
+Product: Linux
 Scope: Infrastructure
 Status: Finished
-Summary: What RAID 1, 5, 6 and 10 protect against, and what they cost in disk space.
 Tag: raid, storage
 Topic: Storage
 WorkType: Knowledge
@@ -13,7 +13,8 @@ WorkType: Knowledge
 
 # RAID levels in short
 
-This is a sample note. `DocType: Explanation` marks it as background reading rather than a procedure. Copy it as a starting point, or delete it.
+!!! note "Sample document"
+    This is a sample note. `DocType: Explanation` marks it as background reading rather than a procedure. Copy it as a starting point, or delete it.
 
 ## Overview
 

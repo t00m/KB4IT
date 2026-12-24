@@ -34,7 +34,7 @@ This is for maintainers. `RELEASING.md` in the repository has every detail and t
 
 3. If a bundled theme started using new core features since the last release, raise its `kb4it` requirement in `theme.json` to the new version now, and commit only those files. It cannot be done earlier, because the version files still name the previous release until step 2. `RELEASING.md` has the commands.
 
-   Then raise the `version` of every theme that changed since the last release, and commit only the `theme.json` files. This lists them:
+    Then raise the `version` of every theme that changed since the last release, and commit only the `theme.json` files. This lists them:
 
         ./scripts/devel/check_themes.sh --worktree --changed
 
@@ -55,7 +55,7 @@ This is for maintainers. `RELEASING.md` in the repository has every detail and t
 
         python3 scripts/devel/smoke_build.py --doctor --all-apps
 
-   Then open the next cycle:
+    Then open the next cycle:
 
         scripts/release.sh --open X.Y.Z
 

@@ -4,9 +4,9 @@ Category: Procedure
 Date: 2026-10-03
 DocType: How-to guide
 Periodicity: Daily
+Product: Linux
 Scope: Infrastructure
 Status: Finished
-Summary: Daily check that every backup job of last night ended well.
 Tag: nightly
 Topic: Backup, Monitoring
 WorkType: Knowledge
@@ -14,7 +14,8 @@ WorkType: Knowledge
 
 # Check last night's backups
 
-This is a sample document. It uses `Category` to group it with other procedures, `Date` to place it in the calendar, `DocType` for the dashboard card, and `Scope`, `Status`, `Tag` and `Topic` to filter the document table. Copy it as a starting point, or delete it.
+!!! note "Sample document"
+    This is a sample document. It uses `Category` to group it with other procedures, `Date` to place it in the calendar, `DocType` for the dashboard card, and `Scope`, `Status`, `Tag` and `Topic` to filter the document table. Copy it as a starting point, or delete it.
 
 ## Introduction
 

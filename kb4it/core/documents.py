@@ -44,8 +44,12 @@ def load_frontmatter(text: str) -> Any:
     return yaml.load(text, Loader=_FrontmatterLoader)  # a SafeLoader subclass: safe
 
 
+# Free text, not values to group documents by: read whole, commas included, and never given pages.
+TEXT_KEYS = ("Summary",)
+
+
 def joined_value(values: list[str] | None) -> str:
-    """Join the values of a free-text key, such as Summary, that the frontmatter parser split on commas."""
+    """The text of a free-text key: one value as written, several (a list, or a key split on commas) joined."""
     return ", ".join(v for v in values or [] if v)
 
 
@@ -128,7 +132,7 @@ def first_heading(body: str) -> tuple[str | None, int | None]:
 
 
 def fences_in_blocks(body: str) -> list[int]:
-    """Line numbers (1-based) of code fences indented four spaces or a tab, outside top-level fences.
+    """Line numbers (1-based) of indented code fences, outside top-level fences.
 
     python-markdown's fenced_code only sees fences at the start of a line, so such a
     fence (inside an admonition or a list item) renders as inline code unless
@@ -143,9 +147,9 @@ def fences_in_blocks(body: str) -> list[int]:
                 fence = None
             continue
         match = _FENCE_RE.match(line)
-        if match:
+        if match and not line.startswith(" "):
             fence = match.group(1)
-        elif re.match(r"^(?: {4,}|\t)\s*(?:`{3,}|~{3,})", line):
+        elif re.match(r"^[ \t]+(?:`{3,}|~{3,})", line):
             found.append(number)
     return found
 
@@ -263,6 +267,10 @@ def parse_markdown_attributes(content: str, basename: str) -> tuple[dict[str, li
                 keys[k] = []
             elif isinstance(v, list):
                 keys[k] = [str(i).strip() for i in v if i is not None]
+                if k in TEXT_KEYS and keys[k]:
+                    keys[k] = [joined_value(keys[k])]
+            elif k in TEXT_KEYS:
+                keys[k] = [str(v).strip()]
             elif isinstance(v, str) and "," in v:
                 keys[k] = [i.strip() for i in v.split(",")]
             else:
@@ -273,7 +281,7 @@ def parse_markdown_attributes(content: str, basename: str) -> tuple[dict[str, li
         # Every property name and value becomes part of a page name; one that cleans to nothing
         # (such as "..." or "???") cannot, so the document is reported instead of breaking the site.
         for k, values in keys.items():
-            if k == "Title":
+            if k == "Title" or k in TEXT_KEYS:
                 continue
             if not valid_filename(k):
                 reason = f"bad_property_name key={k}"

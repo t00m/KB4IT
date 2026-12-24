@@ -39,7 +39,8 @@ The title is the first `# ` line outside code blocks: a `# comment` in a fenced 
 | `Tag: backup` | one value, `backup` |
 | `Tag: backup, postgresql` | two values |
 | `Tag:` | no values |
-| `Summary: "Backups: how they run"` | one value; the quotes are needed because of `: ` |
+| `Project: "Phase 2: rollout"` | one value; the quotes are needed because of `: ` |
+| `Summary: One, two` | one value: a `Summary` is a sentence, so its commas do not split it and it gets no property pages |
 | `Bookmark: Yes`, `Since: 0.10`, `Chapter: 05` | one value, as written: every value is text, so `Yes` stays `Yes` and `0.10` stays `0.10` |
 
 ## Dates {#dates}
@@ -72,7 +73,7 @@ Add more extensions with the [`markdown` setting](reference-repo-json.md#markdow
 
 ### Lists {#lists}
 
-A nested item is indented by two, three or four spaces more than its parent; all three nest:
+A nested item is indented by two, three or four spaces more than its parent; all three nest. A numbered item may be written `1.` or `1)`:
 
 ```markdown
 - Linux
@@ -85,7 +86,17 @@ A nested item is indented by two, three or four spaces more than its parent; all
 2. Upgrade
 ```
 
-Python-Markdown on its own nests only by four spaces. When a list nests an item by two or three, KB4IT moves each level to four spaces before the conversion, and the text, code and notes under an item move with it: indent them from the start of the item's text, as GitHub does. A list nested by four spaces is never changed.
+Python-Markdown on its own nests only by four spaces. When a list nests an item by two or three, KB4IT moves each level to four spaces before the conversion, and the text, code and notes under an item move with it: indent them from the start of the item's text, as GitHub does. Text or code under an item moves the same way when it is indented to the item's text, such as three spaces under `1. `. A list with everything four spaces deep is never changed.
+
+A list or a table may start right after a line of text; no blank line is needed:
+
+```markdown
+Before the change:
+- Tell the users
+- Check the backup
+```
+
+A numbered list does so only when it starts with 1, so a wrapped line that begins with "2026. " stays text.
 
 A task list needs `pymdownx.tasklist`, which the sample repositories of every theme turn on. Add it to the [`markdown` setting](reference-repo-json.md#markdown) of an older repository:
 
@@ -98,7 +109,19 @@ Each item shows a checkbox in place of the bullet. The checkboxes are read-only.
 
 ### Code inside a note or a list {#code-in-blocks}
 
-With these extensions a fenced block (```` ``` ````) only works at the start of a line. Inside an admonition or a list item, indent the code by four more spaces instead of fencing it:
+A fenced block inside an admonition or a list item needs `pymdownx.superfences`, which the sample repositories of every theme turn on. Indent the fence like the text around it:
+
+````markdown
+1. Update the package:
+
+   ```bash
+   dnf update kernel
+   ```
+
+2. Reboot.
+````
+
+An older repository may not have it; add it to the [`markdown` setting](reference-repo-json.md#markdown). Without it, a fence works only at the start of a line, `kb4it verify` warns with `MD_FENCE_IN_BLOCK doc=... lines=...`, and code in an item or a note is indented by four more spaces instead of fenced:
 
 ```markdown
 !!! note
@@ -107,7 +130,9 @@ With these extensions a fenced block (```` ``` ````) only works at the start of 
         kb4it build config/repo.json
 ```
 
-To fence code there, enable `pymdownx.superfences` (installed with KB4IT) in the [`markdown` setting](reference-repo-json.md#markdown). Without it, `kb4it verify` warns with `MD_FENCE_IN_BLOCK doc=... lines=...`.
+### Strikethrough {#strikethrough}
+
+`~~text~~` is struck through with `pymdownx.tilde`, which the sample repositories also turn on.
 
 ### Diagrams {#diagrams}
 
@@ -128,8 +153,8 @@ TeX between dollar signs is drawn by [KaTeX](https://katex.org/) in the browser,
 
 Rules for `$...$`:
 
-- A non-space character must follow the opening `$` and come before the closing `$`. The text between cannot hold another `$`.
-- So "costs \$5 and \$10" stays text, but "\$5/\$10" is a formula. Write `\$5/\$10` for the text.
+- A non-space character must follow the opening `$` and come before the closing `$`. No digit may follow the closing `$`. The text between cannot hold another `$`.
+- So "costs $5 and $10" and "$5/$10" stay text, but "\$HOME/bin:\$PATH" is a formula. Write `\$HOME/bin:\$PATH` for the text.
 - The formula stays inside one paragraph.
 
 Fenced, indented and inline code never change, so a `$` in code is safe. A `$` inside an HTML tag, an autolink such as `<https://...>` or the address of an image is not a formula either.

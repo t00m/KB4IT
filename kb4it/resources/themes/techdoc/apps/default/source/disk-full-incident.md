@@ -5,10 +5,10 @@ Date: 2026-09-18 08:40
 DetectedDate: 2026-09-18 08:40
 DocType: Reference
 Priority: High
+Product: Linux
 ResolvedDate: 2026-09-18 10:20
 Scope: Infrastructure
 Status: Completed
-Summary: The file server disk filled up with application logs and users could not save files for two hours.
 Tag: logs
 Team: Operations
 Topic: Monitoring
@@ -17,7 +17,8 @@ WorkType: Incident
 
 # Disk full on the file server
 
-This is a sample document. It is a record: `Category: Record` with `WorkType: Incident`. `WorkType` puts it in the latest incidents on the dashboard. `Priority` fills the document table, `Date` to place the incident in the calendar, and `Topic` and `Tag` to find it later. Copy it as a starting point, or delete it.
+!!! note "Sample document"
+    This is a sample document. It is a record: `Category: Record` with `WorkType: Incident`. `WorkType` puts it in the latest incidents on the dashboard. `Priority` fills the document table, `Date` to place the incident in the calendar, and `Topic` and `Tag` to find it later. Copy it as a starting point, or delete it.
 
 ## Summary
 

@@ -23,7 +23,8 @@ FENCE_RE = re.compile(r"^(`{3,}|~{3,})(.*)$")
 DISPLAY_LINE_RE = re.compile(r"^\$\$((?:\\.|[^$\\])+)\$\$\s*$")
 # Escaped dollars are stashed before these run, so a bare $ never belongs to the formula.
 INLINE_DISPLAY_RE = r"(?<!\$)\$\$([^$]+)\$\$(?!\$)"
-INLINE_MATH_RE = r"(?<!\$)\$(?![\s$])([^$]+?)(?<!\s)\$(?!\$)"
+# A digit after the closing $ makes both dollars prices, as in "$5/$10".
+INLINE_MATH_RE = r"(?<!\$)\$(?![\s$])([^$]+?)(?<!\s)\$(?![$\d])"
 # Spans owned by inline patterns that run after the math ones: raw HTML tags, autolinks, image destinations.
 PROTECTED_RES = [re.compile(r, re.DOTALL) for r in (HTML_RE, AUTOLINK_RE, AUTOMAIL_RE)]
 IMAGE_DEST_RE = re.compile(r"!\[[^\]]*\](\([^)]*\))")

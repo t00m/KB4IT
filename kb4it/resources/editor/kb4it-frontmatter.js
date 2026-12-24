@@ -105,6 +105,9 @@ var KB4ITFrontmatter = (function () {
     return items;
   }
 
+  // Python: documents.TEXT_KEYS. Free text, read whole.
+  var TEXT_KEYS = ["Summary"];
+
   var NULLS = ["null", "Null", "NULL", "~"];
 
   // How the build's loader (documents.load_frontmatter) reads a plain scalar: {skip: true}
@@ -127,7 +130,7 @@ var KB4ITFrontmatter = (function () {
   }
 
   // Values of the text after "Key:", or null when the form is not in the subset.
-  function parseValues(rest) {
+  function parseValues(rest, isText) {
     var s = rest.trim();
     if (s === "") { return []; }
     var first = s.charAt(0);
@@ -143,11 +146,12 @@ var KB4ITFrontmatter = (function () {
         if (r === null) { return null; }
         if (!r.skip) { vals.push(r.v); }
       }
-      return vals;
+      return isText && vals.length ? [vals.filter(Boolean).join(", ")] : vals;
     }
     var one = scalar(s);
     if (one === null) { return null; }
     if (one.skip) { return []; }
+    if (isText) { return [one.v.trim()]; }
     return one.v.split(",").map(function (p) { return p.trim(); });
   }
 
@@ -177,7 +181,8 @@ var KB4ITFrontmatter = (function () {
         }
       }
       var values = null;
-      if (last === i) { values = parseValues(m[2] === undefined ? "" : m[2]); }
+      var isText = TEXT_KEYS.indexOf(m[1].trim()) >= 0;
+      if (last === i) { values = parseValues(m[2] === undefined ? "" : m[2], isText); }
       props.push({
         key: m[1].trim(),
         values: values === null ? [] : values,
@@ -499,7 +504,7 @@ var KB4ITFrontmatter = (function () {
         return;
       }
       if (p.complex || !finalOne) { return; }
-      var bad = p.values.filter(function (v) { return v && !validFilename(v); });
+      var bad = p.values.filter(function (v) { return v && !validFilename(v) && TEXT_KEYS.indexOf(p.key) < 0; });
       if (bad.length) {
         out.push(diag(p.from, first, "error", "bad_property_value",
           "'" + bad[0] + "' cannot be used as a value of " + p.key + "."));
@@ -527,7 +532,7 @@ var KB4ITFrontmatter = (function () {
 
   // Keys the build never offers as values (self.keys["blocked"] in kb4it/services/database.py),
   // so they are never in the known keys and must not be reported as new.
-  var BLOCKED_KEYS = ["Title", "SystemPage", "Date", "Modified"];
+  var BLOCKED_KEYS = ["Title", "SystemPage", "Summary", "Date", "Modified"];
 
   function count(n, one, many) { return n + " " + (n === 1 ? one : many); }
 

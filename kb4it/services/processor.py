@@ -20,7 +20,7 @@ from kb4it.core.log import get_logger, q
 from kb4it.core.service import Service
 from kb4it.services.addpage import ADD_DOC
 from kb4it.services.people import PeopleMixin
-from kb4it.core.documents import parse_markdown_attributes
+from kb4it.core.documents import TEXT_KEYS, parse_markdown_attributes
 from kb4it.core.files import read_document
 from kb4it.core.mdlinks import scan_document
 from kb4it.core.moddates import GIT_CACHE, file_time, git_dates, modified_date
@@ -135,7 +135,8 @@ class Processor(PeopleMixin, Service):
 
             current = (self.kbdict_cur.get("document") or {}).get(docId) or {}
             cached = bool(current.get("file_hash")) and current.get("file_hash") == file_hash \
-                and not current.get("warned", False)
+                and not current.get("warned", False) \
+                and not any(len((current.get("keys") or {}).get(key) or []) > 1 for key in TEXT_KEYS)  # split by an older KB4IT
             if cached:
                 keys = current.get("keys") or {}
                 valid, reason, warned = True, "Success", False

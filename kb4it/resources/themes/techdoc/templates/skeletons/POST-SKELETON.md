@@ -6,7 +6,6 @@ DocType: Explanation
 Product:
 Scope:
 Status: Draft
-Summary:
 Tag:
 Topic:
 WorkType: Knowledge

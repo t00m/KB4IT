@@ -7,7 +7,6 @@ Product: SAP S/4HANA
 SID: PRD
 Scope: SAP Basis
 Status: Finished
-Summary: Find out why an ABAP program ended with a short dump, and who should fix it.
 Tag: troubleshooting
 Topic: Runtime errors
 Transaction: ST22
@@ -16,7 +15,8 @@ WorkType: Knowledge
 
 # Analyse a short dump
 
-This is a sample procedure. Copy it as a starting point, or delete it.
+!!! note "Sample document"
+    This is a sample procedure. Copy it as a starting point, or delete it.
 
 ## Introduction
 

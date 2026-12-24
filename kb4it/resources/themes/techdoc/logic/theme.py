@@ -23,7 +23,7 @@ from .admin import Admin
 from .config import TechdocConfig
 from .dashboard import Dashboard, priority_css, status_css
 from .docpage import banners, header_strip, info_groups, summary
-from .quality import TIER_LABELS
+from .quality import TIER_LABELS, DocInput, body_of, opening_of
 from .qualityfeature import Quality
 from .records import event_type
 
@@ -179,7 +179,7 @@ class Theme(BaseTheme):
         info_tabs = self.config.info_tabs
         people = site.people
         var['info_card'] = self.template('INFO_CARD').render(var={'card': {
-            'open': not doc_summary,
+            'open': not (doc_summary or opening_of(body_of(DocInput(text=var['source_md'], meta={})))),
             'groups': info_groups(db, doc.id, self.config.info_groups, var['source_md'],
                                   lambda key, value: people.tip(value) if key in people.keys else '', day_page),
             'history': {

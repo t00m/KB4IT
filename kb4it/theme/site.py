@@ -214,7 +214,7 @@ class Properties:
         return tuple(self._site._db.get_theme_keys())
 
     def all_keys(self) -> tuple[str, ...]:
-        """Every key of the documents except the blocked ones (Title, SystemPage, dates)."""
+        """Every key of the documents except the blocked ones (Title, SystemPage, Summary, dates)."""
         return tuple(self._site._db.get_all_keys())
 
     def values(self, key: str) -> tuple[str, ...]:
@@ -232,7 +232,7 @@ class Properties:
 
     @property
     def blocked(self) -> tuple[str, ...]:
-        """Keys that never get a page: Title, SystemPage and the date keys."""
+        """Keys that never get a page: Title, SystemPage, Summary and the date keys."""
         return tuple(self._site._db.get_blocked_keys())
 
     @property

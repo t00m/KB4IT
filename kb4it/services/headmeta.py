@@ -13,7 +13,7 @@ import re
 from kb4it.core.documents import joined_value
 from kb4it.core.mdrich import MATH_MARKS, MERMAID_MARKS
 from kb4it.core.publish import absolute
-from kb4it.core.search import load_doc_sections
+from kb4it.core.search import load_doc_lead
 from kb4it.core.people import PeopleSettings, first_paragraph, person_page
 from kb4it.core.structured import (DEFAULT_MAP, PERSON_MAP, SeoSettings, document_node, graph, iso_date, merged_map,
                                    og_locale, person_node, person_ref, profile_page_node, render_jsonld, website_node)
@@ -23,6 +23,10 @@ META_START = "<!-- kb4it:meta -->"
 META_END = "<!-- /kb4it:meta -->"
 HEAD_OPEN = re.compile(r"<head\b[^>]*>", re.IGNORECASE)
 BASE_TAG = re.compile(r"<base\b[^>]*>\s*", re.IGNORECASE)
+
+
+# Characters of the first paragraph kept for the feed and the search index.
+LEAD_MAX = 300
 
 
 def short_text(text, limit) -> str:
@@ -136,6 +140,11 @@ class HeadMetaMixin:
             nodes.append(node)
         return render_jsonld(graph(nodes)) if nodes else ""
 
+    def describe(self, doc_id) -> str:
+        """What a document is about, in one text: its Summary when it has one, else its first paragraph."""
+        return joined_value(self.srvdtb.get_values(doc_id, "Summary")) \
+            or short_text(load_doc_lead(self.srvbes.get_path("root"), doc_id), LEAD_MAX)
+
     def page_meta(self, page_name, html) -> dict:
         """Values for HTML_HEAD_META: description, Open Graph and canonical link of one page."""
         repo = self.srvbes.get_dict("repo") or {}
@@ -146,8 +155,7 @@ class HeadMetaMixin:
         doc_id = self._page_docs.get(page_name)
         values = (lambda key: [v for v in (self.srvdtb.get_values(doc_id, key) or []) if v]) if doc_id else (lambda key: [])
         if doc_id:
-            sections = load_doc_sections(self.srvbes.get_path("root"), doc_id)
-            text = joined_value(values("Summary")) or (sections[0]["text"] if sections else "")
+            text = self.describe(doc_id)
             title = (values("Title") or [doc_id])[0]
         else:
             text, title = repo.get("tagline", ""), repo.get("title", "")
