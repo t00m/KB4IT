@@ -44,7 +44,7 @@ def values(srvdtb, doc_id, key):
 
 
 def summary(srvdtb, doc_id):
-    """Return the Summary whole; KB4IT splits values on commas, so they are joined back."""
+    """Return the Summary of an older document; new ones say it in their first paragraph."""
     return joined_value(srvdtb.get_values(doc_id, 'Summary'))
 
 

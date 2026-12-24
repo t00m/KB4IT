@@ -6,7 +6,6 @@ DocType: Reference
 Product:
 Scope:
 Status: New
-Summary:
 Tag:
 Team:
 Topic:

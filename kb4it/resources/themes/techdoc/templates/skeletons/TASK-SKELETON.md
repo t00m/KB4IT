@@ -8,7 +8,6 @@ Priority: Normal
 Product:
 Scope:
 Status: New
-Summary:
 Tag:
 Team:
 Topic:

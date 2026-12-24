@@ -15,7 +15,6 @@ ScheduledStart: 2026-10-15 18:00
 Scope: SAP Basis
 Server: sapqas01
 Status: Planned
-Summary: Update the SAP kernel of the quality system to the current patch level before production.
 Tag: kernel, maintenance
 Team: SAP
 Topic: Software maintenance
@@ -24,7 +23,8 @@ WorkType: Change
 
 # Kernel update in the quality system
 
-This is a sample change record. `Status: Planned` keeps it under **Open items** and `Date` puts it in the calendar. The server `sapqas01` is an example name. Copy it as a starting point, or delete it.
+!!! note "Sample document"
+    This is a sample change record. `Status: Planned` keeps it under **Open items** and `Date` puts it in the calendar. The server `sapqas01` is an example name. Copy it as a starting point, or delete it.
 
 ## Overview
 

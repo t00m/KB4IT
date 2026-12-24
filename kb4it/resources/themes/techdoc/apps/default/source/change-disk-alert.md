@@ -10,7 +10,6 @@ ScheduledEnd: 2026-09-20 15:00
 ScheduledStart: 2026-09-20 14:00
 Scope: Infrastructure
 Status: Completed
-Summary: Add a disk usage alert at 80 percent on every file server.
 Tag: alerting, disk
 Team: Operations
 Topic: Monitoring
@@ -19,7 +18,8 @@ WorkType: Change
 
 # Add a disk usage alert to the file servers
 
-This is a sample change record. `WorkType: Change` lists it in the latest changes on the dashboard, and `Date` places it in the calendar. Copy it as a starting point, or delete it.
+!!! note "Sample document"
+    This is a sample change record. `WorkType: Change` lists it in the latest changes on the dashboard, and `Date` places it in the calendar. Copy it as a starting point, or delete it.
 
 ## Overview
 

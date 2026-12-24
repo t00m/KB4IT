@@ -11,7 +11,6 @@ ResolvedDate:
 SID:
 Scope:
 Status: New
-Summary:
 Tag:
 Team:
 Topic:

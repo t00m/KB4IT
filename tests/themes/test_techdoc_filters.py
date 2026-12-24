@@ -57,8 +57,8 @@ def test_row_attributes_are_slugs_and_escaped():
 STATUSES = ["Open", "Open", "Open", "Completed", "Completed", "Draft", "Open", "Completed", "Planned", "Open",
             "Open"]
 DOCS = {
-    f"doc{i:02d}.md": page(f"Document {i}", Date=f"2026-01-{i + 1:02d}", Category="Record", WorkType="Change",
-                           Status=status, Priority="High" if i % 2 else "Low", Topic="Backup",
+    f"doc{i:02d}.md": page(f"Document {i}", "- item" if i % 2 else "Text.", Date=f"2026-01-{i + 1:02d}",
+                           Category="Record", WorkType="Change", Status=status, Priority="High" if i % 2 else "Low", Topic="Backup",
                            Bookmark="Yes" if i < 3 else "No")
     for i, status in enumerate(STATUSES)
 }

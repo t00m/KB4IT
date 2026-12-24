@@ -6,7 +6,6 @@ DocType: Reference
 Product:
 Scope:
 Status: Draft
-Summary:
 Tag:
 Topic:
 WorkType: Knowledge

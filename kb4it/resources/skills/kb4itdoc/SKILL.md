@@ -1,6 +1,6 @@
 ---
 name: kb4itdoc
-description: "Use this skill whenever the user asks to create, draft, convert, migrate, or review a KB4IT document in Markdown (.md) format. Triggers include: \"write a KB4IT doc\", \"convert this to KB4IT\", \"create a doc for KB4IT\", \"draft a runbook, change, incident, task, meeting minutes, note, post or report for KB4IT\", \"turn this into a KB4IT document\", \"update this old KB4IT doc to the new properties\", or any request to produce a .md file intended for a KB4IT repository (techdoc theme). Also trigger when the user asks about KB4IT document structure, property conventions, Category, WorkType, DocType, Summary, skeletons, the quality score, or YAML frontmatter usage. Do NOT use for KB4IT Python development tasks."
+description: "Use this skill whenever the user asks to create, draft, convert, migrate, or review a KB4IT document in Markdown (.md) format. Triggers include: \"write a KB4IT doc\", \"convert this to KB4IT\", \"create a doc for KB4IT\", \"draft a runbook, change, incident, task, meeting minutes, note, post or report for KB4IT\", \"turn this into a KB4IT document\", \"update this old KB4IT doc to the new properties\", or any request to produce a .md file intended for a KB4IT repository (techdoc theme). Also trigger when the user asks about KB4IT document structure, property conventions, Category, WorkType, DocType, skeletons, the quality score, or YAML frontmatter usage. Do NOT use for KB4IT Python development tasks."
 ---
 
 # KB4IT Document Authoring Skill
@@ -20,8 +20,9 @@ What changed from older releases, in short:
 
 - `Category` is now the **form** of the document. The **type of work** moved to the new `WorkType` property,
   which **every** document carries: `Knowledge` for knowledge documents, `Change`, `Incident`, `Task` or `Meeting` for records.
-- A fixed set of **core properties** is mandatory, plus `Summary`.
-- `Version` is **no longer used**. Never write it, and remove it when converting or reviewing.
+- A fixed set of **core properties** is mandatory.
+- `Summary` is **no longer used**: the first paragraph of the document does its job (Section 4a).
+- `Version` is **no longer used**. Never write either, and remove them when converting or reviewing.
 - The body of every document follows the **skeleton** of its Category (`WorkType: Knowledge`) or of its WorkType (records).
 
 ---
@@ -110,13 +111,15 @@ In a document, `Person` is an ordinary property, for example the people a change
   If a natural property name would contain spaces, **ask the user for their preferred name**
   before proceeding. Do not invent a short-form name on your own.
 - Multiple values on one line, **comma-separated**: `Tag: invoice, printout, email`.
-  KB4IT splits on commas, so a single value can never contain a comma. The only exception is
-  `Summary`, which KB4IT joins back into one sentence.
+  KB4IT splits on commas, so a single value can never contain a comma.
+- A value is a name to group documents by: one or two words, or a proper name. **Never a sentence.**
+  Sentences go in the body.
 - Quote a value with double quotes when YAML needs it: when it contains `: `, or starts with
-  `[`, `{`, `#`, `&`, `*`, `!`, `|`, `>`, `%` or `@`. Example: `Summary: "Backups: how they run"`.
+  `[`, `{`, `#`, `&`, `*`, `!`, `|`, `>`, `%` or `@`. Example: `Project: "Phase 2: rollout"`.
 - No duplicate property keys in the same document (KB4IT keeps the last one and warns `duplicate_property`).
 - **Property ordering:** all properties must be listed in **strict alphabetical order** by property name; capitals come first, so `SID` goes before `Scope`.
-- **`Version` is not used anymore.** Do not add it. Remove it from any document you convert or review.
+- **`Summary` and `Version` are not used anymore.** Do not add them. Remove them from any document you
+  convert or review; for `Summary`, follow Section 14 first.
 - **No cross-property value duplication (STRICT RULE):** a value must appear in **exactly one property**.
   This is non-negotiable. After drafting all properties, perform a mandatory cross-property scan
   (case-insensitive) and eliminate every duplicate, retaining the value only in the most specific
@@ -128,7 +131,7 @@ In a document, `Person` is an ordinary property, for example the people a change
 |---|---|
 | Property key | `Author: value` |
 | Multi-value | `Tag: permission, printout` |
-| Value with `: ` | `Summary: "Backups: how they run"` |
+| Value with `: ` | `Project: "Phase 2: rollout"` |
 | Title | `# Title` (one blank line after closing `---`) |
 | Header boundary | `---` (YAML closing delimiter) |
 
@@ -136,9 +139,8 @@ In a document, `Person` is an ordinary property, for example the people a change
 
 ## 4. Mandatory Properties
 
-Every document must include **all** of the following. These are the techdoc **core keys**
-plus `Summary`. The quality score checks each one, and a document missing any of them is malformed
-for this skill.
+Every document must include **all** of the following. These are the techdoc **core keys**.
+The quality score checks each one, and a document missing any of them is malformed for this skill.
 
 | Property | Description | Rule |
 |---|---|---|
@@ -150,7 +152,6 @@ for this skill.
 | `Product` | Product(s) the document is about | See Section 11; never a database engine name |
 | `Scope` | Area of responsibility | See Section 12 known values |
 | `Status` | Lifecycle state | One known value, see Section 8 |
-| `Summary` | One line describing the document's purpose | See Section 4a |
 | `Tag` | Generic keywords | At least one; see Section 10 |
 | `Topic` | Subject of the document | See Section 12 known values |
 | `WorkType` | Type of work | Exactly one value; `Knowledge` for every non-record document; see Section 6 |
@@ -164,20 +165,21 @@ for this skill.
   confirms there is no meaningful value. KB4IT reads an empty key as "no values".
 - Never invent a placeholder value such as `Unknown`, `N/A` or `TBD` to fill a key.
 
-### 4a. Summary
+### 4a. The opening paragraph
 
-`Summary` is shown under the title on the document page, in search results and in link previews.
-It tells the reader in one line **what the document is for**.
+The first paragraph tells the reader **what the document is for**. KB4IT uses it to describe the
+document in link previews, the feed and the search. It opens the first skeleton section
+(`## Introduction`, `## Overview`, `## Summary`, `## Objective` or `## Executive Summary`).
 
-- **One sentence, one line.** No line breaks. Aim for about 10 to 25 words.
-- Describe the purpose or the outcome, not the document: "Update the SAP kernel of the quality
+- Start with a plain paragraph, before any list, table, note, quote, image or code block.
+- Put the purpose or the outcome in the **first sentence**, in about 10 to 25 words: descriptions
+  keep about 160 characters.
+- Say what the document does, not that it is a document: "Update the SAP kernel of the quality
   system before production." not "This document describes the kernel update."
 - For records, say what happened or what must happen: "The nightly invoice job ran out of memory
   after month-end; invoices went out four hours late."
 - Do not repeat the title word for word.
-- End with a period. Apply the writing rules of Section 15 (no em dash).
-- Quote it when it contains `: ` (Section 3).
-- `Summary` is free text: it is **excluded** from the cross-property deduplication scan.
+- End each sentence with a period. Apply the writing rules of Section 15 (no em dash).
 
 ---
 
@@ -442,7 +444,6 @@ ReviewDate: <YYYY-MM-DD>
 SID: <SID>
 Scope: <Scope>
 Status: Draft
-Summary: <One line describing the purpose>
 Tag: <tag1>, <tag2>
 Team: <Team>
 Topic: <Topic>
@@ -469,7 +470,6 @@ ScheduledEnd: <YYYY-MM-DD HH:MM>
 ScheduledStart: <YYYY-MM-DD HH:MM>
 Scope: <Scope>
 Status: New
-Summary: <One line describing what happened or must happen>
 Tag: <tag1>, <tag2>
 Team: <Team>
 Topic: <Topic>
@@ -646,8 +646,9 @@ When you convert or review an existing KB4IT document, bring it to the current m
    | `Category: Procedure`, `Note`, `Post` or `Report` without WorkType | Same Category + `WorkType: Knowledge` |
    | `Category: Report, Incident` (two values) | Ask the user: a Report about an incident, or an Incident record |
 
-2. **Remove `Version`**.
-3. **Add every missing mandatory property** (Section 4), including `Summary`.
+2. **Remove `Version` and `Summary`**. Before removing a `Summary`, compare it with the first paragraph:
+   when it says something the paragraph does not, move that text into the paragraph (Section 4a).
+3. **Add every missing mandatory property** (Section 4).
 4. **Check `Status` and `Priority`** against the known values (Section 8). Map near-misses
    (`Done` → `Completed`, `WIP` → `Open`) and ask when the intent is unclear.
 5. **Rename sections to the skeleton** of the document's Category (Knowledge) or WorkType (records), in order, with
@@ -730,7 +731,7 @@ notes, warnings, tips, and other callouts. Do **not** use blockquotes (`>`) for 
 
 ## 15. Writing Style Rules
 
-Apply these rules to every word written in the document body, `Summary`, admonitions, and code comments.
+Apply these rules to every word written in the document body, admonitions, and code comments.
 
 ### Prohibited characters and words
 
@@ -799,13 +800,13 @@ When asked to create, convert or review a document, follow this order:
    `DocType`, `Status` and `Priority`.
 3. **Confirm DocType** (Section 7). Keep the skeleton default unless the content clearly fits another.
 4. **Fill every mandatory property** (Section 4): Author, Category, Date, DocType, Product, Scope,
-   Status, Summary, Tag, Topic and WorkType. Infer from content; ask before leaving a key empty.
-5. **Write the Summary** (Section 4a): one line, the purpose of the document.
+   Status, Tag, Topic and WorkType. Infer from content; ask before leaving a key empty.
+5. **Write the opening paragraph** (Section 4a): what the document is for, in its first sentence.
 6. **Identify semantic properties.** Promote relevant tags; ask for the name if it would contain spaces.
 7. **Extract `Command`, `Filesystem` (+ `Filename`) and `Server`** values (Section 13).
-8. **Deduplicate values across ALL properties (MANDATORY).** `Tag` always loses. `Summary` is excluded
-   from the scan. A document with the same value in two properties is malformed. Do not skip this step.
-9. **Remove forbidden properties:** no `Version`, no `Title`.
+8. **Deduplicate values across ALL properties (MANDATORY).** `Tag` always loses.
+   A document with the same value in two properties is malformed. Do not skip this step.
+9. **Remove forbidden properties:** no `Version`, no `Summary`, no `Title`.
 10. **Draft the YAML frontmatter** in **strict alphabetical order**: open `---`, write `Key: value`
     properties alphabetically, quote values that need it, close `---`.
 11. **Leave one blank line** after the closing `---`, then write `# Title`.
@@ -829,7 +830,7 @@ The score has five dimensions:
 
 | Dimension | Points | What earns them |
 |---|---|---|
-| Findable | 15 | The ten core keys (1 each), known values (2), a `Summary` (3) |
+| Findable | 15 | The ten core keys (1 each), known values (2), an opening paragraph (3) |
 | Structured | 25 | Two or more sections, context first, the DocType shape, the skeleton sections |
 | Complete | 25 | Words in the body, up to the target of the type (Section 9) |
 | Connected | 15 | Backlinks, a link to another document, a cited source, a References section, an image or diagram |
@@ -870,8 +871,8 @@ lists come from the `quality` block of the theme's `theme.json`.
 
 Apply this when you write, convert or review a document:
 
-1. **Fill every core key and the Summary.** Ten keys plus `Summary` give the full 15 Findable
-   points. An old `Category: Change` is not a known value: migrate it (Section 14).
+1. **Fill every core key and open with a paragraph.** Ten keys, known values and an opening paragraph
+   give the full 15 Findable points. An old `Category: Change` is not a known value: migrate it (Section 14).
 2. **Open with context.** The first `##` section of every skeleton gives context. Keep it first.
 3. **Give the body the shape of its DocType.** A How-to guide without numbered steps or a code
    block loses 8 points. Check the table of Section 7.
@@ -891,7 +892,7 @@ Apply this when you write, convert or review a document:
 
 Estimate the score dimension by dimension and report it with the document:
 
-- Findable: every core key, `Summary`, known values, valid Category/WorkType pair.
+- Findable: every core key, known values, an opening paragraph, valid Category/WorkType pair.
 - Structured: skeleton sections present and in order, DocType shape met, no empty section,
   no skeleton text.
 - Complete: body words against the target of Section 9.

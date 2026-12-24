@@ -15,6 +15,7 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ### Changed
 
+- techdoc no longer uses the `Summary` property: the first paragraph of a document says what it is for. The skeletons, the samples, `contract.json` and the kb4itdoc skill leave it out. The quality check "Summary key" is now "Opens with a paragraph", for the same 3 points, and the Quality page lists the documents without an opening paragraph. The info card starts closed when a document opens with a paragraph. Older documents keep their `Summary` under the title; move its text to the first paragraph, if it adds something, and remove the key. apphelp still needs `Summary`.
 - A document without a `Summary` is described by its first paragraph, in page descriptions, link previews, the feed (`"full_content": false`) and now also the search index. Paragraphs in notes, lists, quotes and tables do not count. Before, it was the whole first section, lists and tables included.
 - `Summary` gets no property pages any more, in any theme: it is a sentence, not a value to group documents by. `Summary.html` and the `Summary_...` pages go away on the next build.
 - techdoc: the sample documents of the default app have the mandatory `Product`.

@@ -9,17 +9,17 @@ DIMS = {k: 0 for k in quality.DIMENSIONS}
 
 
 def check(points, maximum, todo):
-    return quality.Check("findable", todo, todo, points, maximum, "check-summary", "tip")
+    return quality.Check("findable", todo, todo, points, maximum, "check-opening", "tip")
 
 
 def test_quick_wins_need_one_check_that_reaches_the_next_tier():
     prof = quality.profile({})
-    a = {"near.md": quality.Assessment(57, "basic", DIMS, [check(0, 3, "Add a Summary key"), check(0, 1, "Add the Tag key")], "Reference"),
+    a = {"near.md": quality.Assessment(57, "basic", DIMS, [check(0, 3, "Open with a paragraph"), check(0, 1, "Add the Tag key")], "Reference"),
          "short.md": quality.Assessment(57, "basic", DIMS, [check(0, 1, "Add the Tag key")], "Reference"),
          "far.md": quality.Assessment(50, "basic", DIMS, [check(0, 25, "Write more")], "Reference"),
          "top.md": quality.Assessment(90, "exemplary", DIMS, [], "Reference")}
     wins = qpage.quick_wins(a, prof)
-    assert [(w["doc"], w["check"], w["missing"], w["next"]) for w in wins] == [("near.md", "Add a Summary key", 3, "complete")]
+    assert [(w["doc"], w["check"], w["missing"], w["next"]) for w in wins] == [("near.md", "Open with a paragraph", 3, "complete")]
 
 
 def test_duplicates_skip_journal_series():

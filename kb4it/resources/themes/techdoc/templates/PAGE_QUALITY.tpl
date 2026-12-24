@@ -116,12 +116,12 @@
     </details>
     <!-- MISSING IMAGES :: END -->
 
-    <!-- NO SUMMARY :: START -->
-    <details class="kb-section kb-collapsible" id="quality-summary" data-kb-list-section>
-        <summary class="kb-section-title">Documents without a Summary <span>(<span class="kb-dt-list-count">${len(q['no_summary'])}</span>)</span></summary>
-% if q['no_summary']:
+    <!-- NO OPENING :: START -->
+    <details class="kb-section kb-collapsible" id="quality-opening" data-kb-list-section>
+        <summary class="kb-section-title">Documents without an opening paragraph <span>(<span class="kb-dt-list-count">${len(q['no_opening'])}</span>)</span></summary>
+% if q['no_opening']:
         <ul class="kb-q-list kb-q-columns">
-%     for d in q['no_summary']:
+%     for d in q['no_opening']:
             <li data-kb-item ${d['facets'] | n}><a href="${d['href']}">${d['title']}</a></li>
 %     endfor
         </ul>
@@ -130,7 +130,7 @@
         <p class="kb-q-empty">None.</p>
 % endif
     </details>
-    <!-- NO SUMMARY :: END -->
+    <!-- NO OPENING :: END -->
 
     <!-- DUPLICATES :: START -->
     <details class="kb-section kb-collapsible" id="quality-duplicates" data-kb-list-section open>

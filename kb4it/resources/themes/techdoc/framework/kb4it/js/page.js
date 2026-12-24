@@ -11,7 +11,7 @@
     var page = window.location.pathname.split('/').pop() || 'index.html';
     var TAB_KEY = 'kb-info-card-tab';
     var OPEN_KEY = 'kb-info-card:' + page;
-    // A document without a Summary is rendered open and always starts on Details.
+    // A document without a Summary or an opening paragraph is rendered open and always starts on Details.
     var openByDefault = card.classList.contains('kb-open');
 
     function load(key) {

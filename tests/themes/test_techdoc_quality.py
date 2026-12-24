@@ -32,11 +32,33 @@ def doc(tmp_path):
     return make
 
 
-def test_findable_counts_core_keys_known_values_and_summary(prof, doc):
-    full = doc("# T\n", Author="A", Date="2026-01-01", DocType="How-to guide", Category="Procedure", Status="Released",
-               Tag="x", Topic="y", Scope="z", Product="p", Summary="S", WorkType="Knowledge")
+def test_findable_counts_core_keys_known_values_and_an_opening(prof, doc):
+    full = doc("# T\n\nWhy.\n", Author="A", Date="2026-01-01", DocType="How-to guide", Category="Procedure", Status="Released",
+               Tag="x", Topic="y", Scope="z", Product="p", WorkType="Knowledge")
     assert sum(c.points for c in quality.findable(full, prof)) == 15
     assert sum(c.points for c in quality.findable(doc("# T\n", Status="Whatever"), prof)) == 1
+
+
+@pytest.mark.parametrize("body,found", [
+    ("Why.\n\n## A\n\nB.\n", "Why."),
+    ("## A\nWhy\nand how.\n", "Why and how."),
+    ("## A\n\n- a\n\n  more\n\n| a |\n|---|\n\n> q\n\n!!! note\n    n\n\n![Alt](a.png)\n\n```\ncode\n```\n\n**Then** text.\n", "**Then** text."),
+    ("## A\n\n- a\n\n## B\n\nToo late.\n", ""),
+    ("## A\n\nSay what it is.\n", ""),
+    ("## A\n\nSay what it is.\nIt renews the key.\n", "Say what it is. It renews the key."),
+    ("", ""),
+])
+def test_the_opening_is_the_first_paragraph(body, found):
+    assert quality.opening_of(f"\n# T\n\n{body}", ["Say what it is."]) == found
+
+
+def test_a_summary_does_not_replace_the_opening(prof, skeletons, doc):
+    def opening(text, **meta):
+        return next(c.points for c in quality.findable(doc(text, **meta), prof, skeletons) if c.key == "check-opening")
+    assert opening("# T\n\n- a\n", Summary="S") == 0
+    note = (SKELETONS / "NOTE-SKELETON.md").read_text(encoding="utf-8")
+    assert opening(note, Category="Note") == 0
+    assert opening(note.replace("Say what this note is about", "RAID keeps data safe"), Category="Note") == 3
 
 
 def test_a_missing_worktype_costs_a_point_and_says_knowledge(prof, doc):
@@ -172,7 +194,7 @@ def _filled(name, text, skeleton):
         text = text.replace(line, sentence)
     record = "\nWorkType: Knowledge" not in text
     keys = {"Author": "Ana", "Date": "2026-10-20", "Tag": "renewal", "Topic": "Security", "Scope": "Infrastructure",
-            "Product": "ADS", "Summary": "Renew the certificate.", "Status": "Completed" if record else "Released"}
+            "Product": "ADS", "Status": "Completed" if record else "Released"}
     for key, value in keys.items():
         text = re.sub(rf"^{key}:.*$", f"{key}: {value}", text, count=1, flags=re.MULTILINE)
     meta = {}

@@ -12,7 +12,6 @@ ResolvedDate: 2026-10-08 09:15
 SID: PRD
 Scope: SAP Basis
 Status: Completed
-Summary: The nightly invoice job ran out of memory after a large month-end volume; invoices went out four hours late.
 Tag: memory
 Team: SAP
 Topic: Background jobs
@@ -21,7 +20,8 @@ WorkType: Incident
 
 # Short dumps in the nightly invoice job
 
-This is a sample incident record. `Dump` and `Job` are properties too, so the site lists every incident with the same runtime error or job. Copy it as a starting point, or delete it.
+!!! note "Sample document"
+    This is a sample incident record. `Dump` and `Job` are properties too, so the site lists every incident with the same runtime error or job. Copy it as a starting point, or delete it.
 
 ## Summary
 

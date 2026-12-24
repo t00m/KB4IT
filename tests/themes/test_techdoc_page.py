@@ -29,7 +29,7 @@ DOCS = {
     "images.md": page("Images", BODY_IMAGES, Category="Note"),
     "exemplary.md": page("Exemplary document", BODY_EXEMPLARY, Author="Ana", Date="2026-10-20", DocType="How-to guide",
                          Category="Procedure", Status="Released", Priority="Normal", Tag="credential", Topic="Security",
-                         Scope="Infrastructure", Product="ADS", Summary="Renew the credential before it expires."),
+                         Scope="Infrastructure", Product="ADS"),
 }
 
 
@@ -104,10 +104,11 @@ def card(site, name):
     return html[html.index("INFO CARD :: START"):html.index("INFO CARD :: END")]
 
 
-def test_card_is_closed_with_summary_and_open_without(page_site):
+def test_card_is_closed_with_a_summary_or_an_opening_and_open_without(page_site):
     assert '<section class="kb-info-card" id="kb-info-card"' in card(page_site, "full.html")
     assert 'aria-expanded="false"' in card(page_site, "full.html")
-    assert '<section class="kb-info-card kb-open" id="kb-info-card"' in card(page_site, "plain.html")
+    assert '<section class="kb-info-card kb-open" id="kb-info-card"' in card(page_site, "images.html")
+    assert 'aria-expanded="false"' in card(page_site, "plain.html")
 
 
 def test_details_groups_and_chips(page_site):
@@ -235,13 +236,13 @@ def test_quality_guide_page_explains_every_check(page_site):
     for key in guide.CHECKS:
         assert f'id="{key}"' in html, key
     assert 'id="skeleton-incident"' in html and "## Timeline" in html
-    assert "Summary: " in html and "https://me.sap.com/notes/" in html
+    assert "Summary: " not in html and "https://me.sap.com/notes/" in html
 
 
 def test_markdown_system_pages_keep_their_headings(page_site):
     # Mako reads a line starting with ## as a comment, so the templates must escape it.
     assert re.search(r'<h2 class="kb-h2" id="quick-start">', read(page_site, "about_kb4it.html"))
-    assert re.search(r'<h3 class="kb-h3" id="check-summary">', read(page_site, "quality-guide.html"))
+    assert re.search(r'<h3 class="kb-h3" id="check-opening">', read(page_site, "quality-guide.html"))
 
 
 def test_no_template_line_starts_with_a_mako_comment_by_accident():
@@ -289,9 +290,11 @@ def test_no_related_tab_without_entries(page_site):
 def test_quality_page_lists_the_maintenance_work(page_site):
     html = read(page_site, "quality.html")
     for section in ("quality-mix", "quality-exemplary", "quality-wins", "quality-broken", "quality-images",
-                    "quality-summary", "quality-duplicates"):
+                    "quality-opening", "quality-duplicates"):
         assert f'id="{section}"' in html, section
-    images = html[html.index('id="quality-images"'):html.index('id="quality-summary"')]
+    images = html[html.index('id="quality-images"'):html.index('id="quality-opening"')]
+    opening = html[html.index('id="quality-opening"'):html.index('id="quality-duplicates"')]
+    assert 'href="images.html"' in opening and 'href="exemplary.html"' not in opening
     assert 'href="images.html"' in images and "resources/images/gone.png" in images
     exemplary = html[html.index('id="quality-exemplary"'):html.index('id="quality-wins"')]
     assert 'href="exemplary.html"' in exemplary

@@ -9,7 +9,6 @@ Product: SAP S/4HANA
 SID: PRD
 Scope: SAP Basis
 Status: Finished
-Summary: Daily check of the background jobs that were cancelled since the last working day.
 Tag: monitoring
 Topic: Background jobs
 Transaction: SM37
@@ -18,7 +17,8 @@ WorkType: Knowledge
 
 # Check failed background jobs
 
-This is a sample procedure for an SAP Basis team. The system id `PRD` and every name in it are examples. `SID`, `Transaction` and `Environment` become pages of their own, so you can list every document about a system or a transaction. Copy it as a starting point, or delete it.
+!!! note "Sample document"
+    This is a sample procedure for an SAP Basis team. The system id `PRD` and every name in it are examples. `SID`, `Transaction` and `Environment` become pages of their own, so you can list every document about a system or a transaction. Copy it as a starting point, or delete it.
 
 ## Introduction
 

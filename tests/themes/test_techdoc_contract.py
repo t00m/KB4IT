@@ -19,8 +19,8 @@ def test_the_file_is_up_to_date():
     assert script.render() == script.CONTRACT.read_text(encoding="utf-8"), message
 
 
-def test_mandatory_properties_are_the_core_keys_and_the_summary():
-    assert CONTRACT["properties"]["mandatory"] == sorted({*techdoc_module("quality").CORE_KEYS, "Summary"})
+def test_mandatory_properties_are_the_core_keys():
+    assert CONTRACT["properties"]["mandatory"] == sorted(techdoc_module("quality").CORE_KEYS)
 
 
 @pytest.mark.parametrize("name", sorted(CONTRACT["markdown"]["cases"]))

@@ -14,7 +14,6 @@ ScheduledEnd:
 ScheduledStart:
 Scope:
 Status: New
-Summary:
 Tag:
 Team:
 Topic:

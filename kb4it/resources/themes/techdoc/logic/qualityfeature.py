@@ -163,7 +163,7 @@ class Quality(Feature):
         return shelf
 
     def write_quality_page(self, site):
-        """The Quality page: tier mix, Exemplary documents, quick wins, broken links, missing images, no Summary, duplicates."""
+        """The Quality page: tier mix, Exemplary documents, quick wins, broken links, missing images, no opening paragraph, duplicates."""
         if not self.scores:
             return
 
@@ -192,7 +192,7 @@ class Quality(Feature):
             'wins': [dict(ref(w['doc']), **w) for w in quick_wins(live, self.profile())],
             'broken': broken,
             'images': images,
-            'no_summary': [ref(d) for d in sorted(live) if not any(c.key == 'check-summary' and c.passed for c in live[d].checks)],
+            'no_opening': [ref(d) for d in sorted(live) if not any(c.key == 'check-opening' and c.passed for c in live[d].checks)],
             'duplicates': [(ref(a, score=live[a].score), ref(b, score=live[b].score), facets([a, b]))
                            for a, b, _ in pairs],
             'filter': bar,

@@ -6,7 +6,6 @@ DocType: Explanation
 Product: SAP S/4HANA
 Scope: SAP Basis
 Status: Finished
-Summary: How changes move from development through quality to production, and why the order matters.
 Tag: transports
 Topic: Change management
 Transaction: STMS
@@ -15,7 +14,8 @@ WorkType: Knowledge
 
 # Transport landscape
 
-This is a sample explanation. The system ids are examples. Copy it as a starting point, or delete it.
+!!! note "Sample document"
+    This is a sample explanation. The system ids are examples. Copy it as a starting point, or delete it.
 
 ## Overview
 

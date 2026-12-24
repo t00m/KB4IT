@@ -6,7 +6,6 @@ DocType: Reference
 Product: Linux
 Scope: Infrastructure
 Status: Completed
-Summary: Weekly review of incidents, changes and open tasks of the operations team.
 Tag: weekly
 Team: Operations
 Topic: Operations
@@ -15,7 +14,8 @@ WorkType: Meeting
 
 # Weekly operations meeting
 
-This is a sample of meeting minutes. `Category: Minutes` and `WorkType: Meeting` put it in the calendar at the date and time in `Date`. Copy it as a starting point, or delete it.
+!!! note "Sample document"
+    This is a sample of meeting minutes. `Category: Minutes` and `WorkType: Meeting` put it in the calendar at the date and time in `Date`. Copy it as a starting point, or delete it.
 
 ## Objective
 
