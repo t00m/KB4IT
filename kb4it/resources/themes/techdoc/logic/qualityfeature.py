@@ -185,6 +185,7 @@ class Quality(Feature):
                     images.append(ref(doc_id, target=c.todo.rsplit(' image ', 1)[-1]))
         best = sorted((d for d, a in live.items() if a.tier == 'exemplary'), key=lambda d: (-live[d].score, d))
         pairs = duplicates({d: title(d) for d in live})
+        no_opening = [ref(d) for d in sorted(live) if not any(c.key == 'check-opening' and c.passed for c in live[d].checks)]
         quality_page = {
             'mix': tier_mix(self.scores),
             'best': self.best(site),
@@ -192,7 +193,8 @@ class Quality(Feature):
             'wins': [dict(ref(w['doc']), **w) for w in quick_wins(live, self.profile())],
             'broken': broken,
             'images': images,
-            'no_opening': [ref(d) for d in sorted(live) if not any(c.key == 'check-opening' and c.passed for c in live[d].checks)],
+            'no_opening': no_opening,
+            'no_summary': no_opening,  # the name before 1.5.0, for overrides of PAGE_QUALITY
             'duplicates': [(ref(a, score=live[a].score), ref(b, score=live[b].score), facets([a, b]))
                            for a, b, _ in pairs],
             'filter': bar,
