@@ -7,6 +7,10 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
+---
+
+## [0.13.0] - 2026-12-24
+
 ### Added
 
 - A list or a table may start right after a line of text, without a blank line between, as on GitHub; before, the whole block showed as one paragraph. A numbered list does so when it starts with 1. `1)` works as a list number, like `1.`.
