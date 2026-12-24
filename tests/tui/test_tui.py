@@ -177,7 +177,7 @@ def test_unexpected_install_error_is_a_notification(tmp_path, registry, user_the
         app.push_screen(tui.ThemesScreen())
         await pilot.pause()
         app.screen.query_one("#install", Button).press()
-        await pilot.pause()
+        await wait_for(pilot, lambda: bool(app.screen.query("#inp-source")), timeout=20)
         app.screen.query_one("#inp-source", Input).value = str(tmp_path / "x.zip")
         app.screen.query_one("#do-install", Button).press()
         await wait_for(pilot, lambda: any("encrypted" in note for note in notes), timeout=10)
@@ -205,7 +205,7 @@ def test_uninstall_enabled_only_for_local_rows(tmp_path, registry, user_themes):
         await pilot.pause()
         assert not uninstall.disabled
         uninstall.press()
-        await pilot.pause()
+        await wait_for(pilot, lambda: bool(app.screen.query("#yes")), timeout=20)
         assert isinstance(app.screen, tui.ConfirmScreen)
         app.screen.query_one("#yes", Button).press()
         await pilot.pause()
@@ -640,7 +640,7 @@ def test_edit_id_sets_changes_and_removes(registry, mini_repo):
 
     async def edit(app, pilot, value):
         app.screen.query_one("#edit-id", Button).press()
-        await pilot.pause()
+        await wait_for(pilot, lambda: bool(app.screen.query("#inp-id")), timeout=20)
         dialog = app.screen
         assert isinstance(dialog, EditIdScreen)
         dialog.query_one("#inp-id", Input).value = value
@@ -653,7 +653,7 @@ def test_edit_id_sets_changes_and_removes(registry, mini_repo):
         await edit(app, pilot, "kb5")
         assert core_projects.load()[0]["id"] == "kb5"
         app.screen.query_one("#edit-id", Button).press()
-        await pilot.pause()
+        await wait_for(pilot, lambda: bool(app.screen.query("#inp-id")), timeout=20)
         assert app.screen.query_one("#inp-id", Input).value == "kb5"
         app.screen.query_one("#cancel", Button).press()
         await pilot.pause()
@@ -672,7 +672,7 @@ def test_edit_id_rejects_taken_id(registry, mini_repo, tmp_path):
     async def scenario(app, pilot):
         await open_first_project(app, pilot)
         app.screen.query_one("#edit-id", Button).press()
-        await pilot.pause()
+        await wait_for(pilot, lambda: bool(app.screen.query("#inp-id")), timeout=20)
         dialog = app.screen
         dialog.query_one("#inp-id", Input).value = "taken"
         await pilot.pause()
@@ -712,7 +712,7 @@ def test_project_screen_shows_the_id(registry, mini_repo):
         assert screen.title == "Test (kb1)"
         assert "Id: kb1" in str(screen.query_one("#info-panel").render())
         screen.query_one("#edit-id", Button).press()
-        await pilot.pause()
+        await wait_for(pilot, lambda: bool(app.screen.query("#inp-id")), timeout=20)
         app.screen.query_one("#inp-id", Input).value = "kb7"
         await pilot.pause()
         app.screen.query_one("#save", Button).press()
