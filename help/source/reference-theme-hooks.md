@@ -122,8 +122,8 @@ The knowledge base being built, read-only. `site.page()`, `site.keep()` and `sit
 
 | Member | What it does |
 |---|---|
-| `all_keys() -> tuple[str, ...]` | Every key of the documents except the blocked ones (Title, SystemPage, dates). |
-| `blocked` | Keys that never get a page: Title, SystemPage and the date keys. |
+| `all_keys() -> tuple[str, ...]` | Every key of the documents except the blocked ones (Title, SystemPage, Summary, dates). |
+| `blocked` | Keys that never get a page: Title, SystemPage, Summary and the date keys. |
 | `documents(key: str, value: str) -> list[Doc]` | The documents with a value of a property, newest first. |
 | `hidden` | Keys left out of the properties page (repo.json hidden_properties). |
 | `ignored` | Keys left out of every page (repo.json ignored_keys). |
@@ -334,7 +334,7 @@ What `site.features.metadata` offers:
 | `labels(values: list[tuple[str, str]]) -> str` | The html links of (page, text) pairs; empty texts are left out. |
 | `section(doc: Doc) -> str` | The metadata section of a document, through the theme's hook when it has one. |
 | `section_html(doc_id: str) -> str` | The METADATA_SECTION block of a document (keys and values). |
-| `values_of(doc_id: str, key: str) -> list[tuple[str, str]]` | (page, value) pairs of a property of a document; a date key has no page. |
+| `values_of(doc_id: str, key: str) -> list[tuple[str, str]]` | (page, value) pairs of a property of a document; a date key and Summary have none. |
 
 ### navigation
 

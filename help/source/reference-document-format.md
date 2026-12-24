@@ -40,6 +40,7 @@ The title is the first `# ` line outside code blocks: a `# comment` in a fenced 
 | `Tag: backup, postgresql` | two values |
 | `Tag:` | no values |
 | `Summary: "Backups: how they run"` | one value; the quotes are needed because of `: ` |
+| `Summary: One, two` | one value: a `Summary` is a sentence, so its commas do not split it and it gets no property pages |
 | `Bookmark: Yes`, `Since: 0.10`, `Chapter: 05` | one value, as written: every value is text, so `Yes` stays `Yes` and `0.10` stays `0.10` |
 
 ## Dates {#dates}

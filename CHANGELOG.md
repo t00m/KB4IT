@@ -15,10 +15,12 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ### Changed
 
+- `Summary` gets no property pages any more, in any theme: it is a sentence, not a value to group documents by. `Summary.html` and the `Summary_...` pages go away on the next build.
 - techdoc: the sample documents of the default app have the mandatory `Product`.
 
 ### Fixed
 
+- A `Summary` is read whole, commas included: `8080,8443` was shown as `8080, 8443`. A long `Summary` no longer stops the build with `File name too long`.
 - Text and code under a list item, indented to the item's text (such as three spaces under `1. `), stay in the item. They left it, and the numbering started again after them.
 - An admonition after a nested list, in the same list item, shows as a box; it showed as `!!!` text. A list nested by two or three spaces nests inside an admonition too.
 - `kb4it verify` warns with `MD_FENCE_IN_BLOCK` about fences indented by one to three spaces too, when `pymdownx.superfences` is off.
